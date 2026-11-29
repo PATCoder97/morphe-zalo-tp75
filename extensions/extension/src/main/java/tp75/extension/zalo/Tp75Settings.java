@@ -87,12 +87,10 @@ public final class Tp75Settings {
                     start = rtl ? row.getWidth() - titleBounds.right : titleBounds.left;
                 }
                 start = Math.max(0, Math.min(start, bounds.width()));
-                // Separate Privacy from TP75 as well as the end of this native row.
+                // Separate Privacy from TP75; the group gap below TP75 needs no extra line.
                 // Match the title edge, leave the icon slot clear, and preserve the parent layout.
                 canvas.drawRect(rtl ? bounds.left : bounds.left + start, bounds.top,
                     rtl ? bounds.right - start : bounds.right, bounds.top + 1, paint);
-                canvas.drawRect(rtl ? bounds.left : bounds.left + start, bounds.bottom - 1,
-                    rtl ? bounds.right - start : bounds.right, bounds.bottom, paint);
             }
 
             @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); invalidateSelf(); }

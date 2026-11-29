@@ -1,3 +1,7 @@
+> **0.6.3** bỏ lệnh vẽ gạch dưới mục TP75; chỉ giữ divider phía trên.
+> Không đổi font, hook tính năng hoặc quyền. [Kiểm tra tĩnh](verification-0.6.3.json);
+> chưa xác minh Android.
+
 > **0.6.2** sửa vị trí separator và cách lấy font tiêu đề theo ảnh người dùng.
 > Chỉ đọc thuộc tính TextView trong cây view hiện tại, không thêm hook tính năng,
 > quyền, mạng hoặc logger. [Kiểm tra tĩnh](verification-0.6.2.json);

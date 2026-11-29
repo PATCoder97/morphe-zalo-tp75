@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 — 2026-11-29
+
+- Bỏ vạch dưới mục TP75 theo yêu cầu; chỉ vẽ vạch trên, ngăn Quyền riêng tư với TP75. Khoảng ngăn nhóm có sẵn bên dưới được giữ.
+- Không đổi font hoặc hook tính năng của 0.6.2.
+
 ## 0.6.2 — 2026-11-29
 
 - Sửa lỗi separator 0.6.1 chỉ có phía dưới TP75: thêm vạch phía trên, ngăn Quyền riêng tư với TP75, canh mép chữ.

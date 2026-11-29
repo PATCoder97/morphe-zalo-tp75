@@ -1,0 +1,17 @@
+{
+  "version": "0.6.3",
+  "sha256": "8b6b849bec3decb1cfc26761fff04134215e9b3d70eebe1691450816e1065095",
+  "android_tested": false,
+  "scope": "Remove only the extra bottom divider; top divider and native typography retained. No Android render available.",
+  "dex": {
+    "classes.dex": {
+      "class_count": 104,
+      "network_shell_loader_logger_calls": []
+    },
+    "extensions/extension.mpe": {
+      "class_count": 53,
+      "network_shell_loader_logger_calls": []
+    }
+  },
+  "entry_divider_draw_calls": 1
+}

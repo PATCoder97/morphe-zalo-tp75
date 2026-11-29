@@ -1,4 +1,4 @@
-# Giao diện Cài đặt TP75 0.6.2
+# Giao diện Cài đặt TP75 0.6.3
 
 Mẫu chính: ảnh màn **Tin nhắn** Zalo nền tối người dùng gửi trong phiên làm việc
 29/11/2026. Tài liệu [Zalo Help về giao diện tối](https://help.zalo.me/huong-dan/chuyen-muc/quan-ly-tai-khoan-zalo/cac-setting/bat-giao-dien-toi-dark-mode-cua-zalo/)
@@ -17,8 +17,8 @@ không phải thông số chính thức của Zalo.
 | API native không có | CompoundButton vẽ track 40×24dp, thumb 20dp/inset 2dp; màu `switch_on_track`/`switch_off_track`/`switch_handle` theo host, có fallback |
 
 Dòng **Cài đặt TP75** ở màn Cài đặt chính vẫn có bánh răng native và mũi tên phải.
-Bản 0.6.2 có đường ngăn 1 pixel trên và dưới dòng, màu `divider_01` theo theme;
-vạch trên nằm giữa Quyền riêng tư và TP75. Bản 0.6.1 chỉ kẻ dưới nên thiếu vạch này;
+Bản 0.6.3 chỉ vẽ đường ngăn 1 pixel phía trên dòng, màu `divider_01` theo theme;
+vạch nằm giữa Quyền riêng tư và TP75. Không thêm gạch phía dưới vì đã có khoảng ngăn nhóm;
 điểm bắt đầu theo mép chữ native (hỗ trợ RTL), không kẻ qua vùng icon.
 Vẽ trên foreground của chính dòng để giữ layout cha và foreground có sẵn.
 Trang bên trong dùng bố cục không icon như màn Tin nhắn. Bản 0.5.0 thêm nhóm
@@ -51,7 +51,7 @@ vẫn cần ảnh chạy thực tế để khẳng định bố cục cuối cù
 1. Patch APK/APKM gốc đúng Zalo 26.11.01 ARM64, cài bản thử và mở Cài đặt TP75.
 2. So với màn Tin nhắn trên cùng thiết bị/theme: lề trái, header, tiêu đề nhóm,
    cỡ chữ/độ đậm so với dòng Quyền riêng tư native, màu switch bật/tắt, độ cao dòng, vạch ngăn và khoảng cách nhóm phải hài hòa.
-3. Ở màn cài đặt chính, kiểm vạch giữa Quyền riêng tư/TP75 và vạch dưới TP75 canh mép chữ, đúng màu sáng/tối;
+3. Ở màn cài đặt chính, kiểm vạch giữa Quyền riêng tư/TP75 canh mép chữ và không có gạch thêm dưới TP75, đúng màu sáng/tối;
    ra/vào nhiều lần không tạo dòng/vạch trùng và bấm vẫn mở đúng trang.
    Kiểm bấm trực tiếp nút và bấm chữ/khoảng trống chỉ đảo trạng thái một lần;
    thử bàn phím/TalkBack đọc được nhãn và trạng thái. Bật/tắt từng mục, quay lại/mở lại, xác nhận trạng thái giữ nguyên và đúng chức năng.
