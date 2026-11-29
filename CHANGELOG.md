@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-29
+
+- Sửa icon đen: lấy màu từ vùng icon native sau bố cục, fallback xanh thay vì đen.
+- Thay popup bằng trang TP75 toàn màn hình kiểu Nezumi, có tiêu đề và nút quay lại.
+- Công tắc dùng control native của Zalo khi tương thích, giữ nguyên trạng thái ghi âm.
+- Test palette sáng/tối và test hiện có; chưa xác minh giao diện Android.
+
 ## 0.2.0 — 2026-11-29
 
 - Khớp màu icon theo tint/filter hoặc màu vector của dòng Zalo thực tế.

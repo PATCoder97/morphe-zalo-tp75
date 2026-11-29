@@ -34,6 +34,12 @@ Source: https://github.com/Nezumi-2711/morphe-patches/tree/007fb4c92d12c748c1727
 The upstream GPLv3 license and additional notices are retained in `LICENSE` and
 `NOTICE`. Modified files are identified above and in their file headers.
 
+Version 0.2.1 adapts the full-window settings page pattern and theme detection
+from Nezumi v1.8.1 `ZaloUi.java` (`page`, `isDarkMode`). The native toggle API
+names reference Zeldris v1.14.0 `ZeldrisSettingsContent.java`. TP75 provides its
+own page content, inset handling and rendered-row palette selection; it does not
+include the complete upstream UI helper or logger.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

@@ -1,3 +1,7 @@
+> **0.2.1:** đổi UI sang trang toàn cửa sổ theo mô hình Nezumi, lấy palette từ vùng
+> leading icon đã render trong bộ nhớ, không chụp màn hình hoặc gửi hình ảnh. Giữ
+> nguyên cơ chế ghi âm; kiểm tra JVM/palette không xác minh được UI Android thực tế.
+
 > **0.2.0 thay đổi phạm vi:** bổ sung ghi âm cuộc gọi qua PeerJNI và xuất file qua
 > MediaStore/MediaCodec, preference tự ghi mặc định tắt; logo đỏ/REC. Không có logger
 > upstream hoặc chức năng mạng. Báo cáo 0.1.0 bên dưới không phải kiểm toán 0.2.0.

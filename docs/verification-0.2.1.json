@@ -1,0 +1,61 @@
+{
+  "version": "0.2.1",
+  "sha256": "74a40ed70c63a292c179ecb84bdd5c7323830dc4752908370d3373bf5ffff60a",
+  "android_tested": false,
+  "dex": {
+    "classes.dex": {
+      "classes": [
+        "Ltp75/patches/zalo/CallRecordingPatchKt$$ExternalSyntheticLambda0;",
+        "Ltp75/patches/zalo/CallRecordingPatchKt$$ExternalSyntheticLambda1;",
+        "Ltp75/patches/zalo/CallRecordingPatchKt$callRecordingPatch$lambda$0$$inlined$extendWith$1;",
+        "Ltp75/patches/zalo/CallRecordingPatchKt$callRecordingPatch$lambda$0$$inlined$extendWith$2;",
+        "Ltp75/patches/zalo/CallRecordingPatchKt;",
+        "Ltp75/patches/zalo/CallServiceDestroyFingerprint;",
+        "Ltp75/patches/zalo/CallStateFingerprint;",
+        "Ltp75/patches/zalo/InCallLogoFingerprint;",
+        "Ltp75/patches/zalo/IncomingCallFingerprint;",
+        "Ltp75/patches/zalo/MakeCallFingerprint;",
+        "Ltp75/patches/zalo/NativeSignaturePatchKt$$ExternalSyntheticLambda0;",
+        "Ltp75/patches/zalo/NativeSignaturePatchKt$$ExternalSyntheticLambda1;",
+        "Ltp75/patches/zalo/NativeSignaturePatchKt;",
+        "Ltp75/patches/zalo/SettingsFingerprint;",
+        "Ltp75/patches/zalo/Tp75SettingsPatchKt$$ExternalSyntheticLambda0;",
+        "Ltp75/patches/zalo/Tp75SettingsPatchKt$$ExternalSyntheticLambda1;",
+        "Ltp75/patches/zalo/Tp75SettingsPatchKt$tp75SettingsPatch$lambda$0$$inlined$extendWith$1;",
+        "Ltp75/patches/zalo/Tp75SettingsPatchKt$tp75SettingsPatch$lambda$0$$inlined$extendWith$2;",
+        "Ltp75/patches/zalo/Tp75SettingsPatchKt;"
+      ],
+      "network_shell_loader_logger_calls": []
+    },
+    "extensions/extension.mpe": {
+      "classes": [
+        "Ltp75/extension/zalo/IconPalette;",
+        "Ltp75/extension/zalo/Tp75Settings$$ExternalSyntheticLambda0;",
+        "Ltp75/extension/zalo/Tp75Settings$$ExternalSyntheticLambda1;",
+        "Ltp75/extension/zalo/Tp75Settings;",
+        "Ltp75/extension/zalo/Tp75SettingsPage$$ExternalSyntheticLambda0;",
+        "Ltp75/extension/zalo/Tp75SettingsPage$$ExternalSyntheticLambda1;",
+        "Ltp75/extension/zalo/Tp75SettingsPage$$ExternalSyntheticLambda2;",
+        "Ltp75/extension/zalo/Tp75SettingsPage$$ExternalSyntheticLambda3;",
+        "Ltp75/extension/zalo/Tp75SettingsPage;",
+        "Ltp75/extension/zalo/call/AutoRecordingState;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda0;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda1;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda2;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda3;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda4;",
+        "Ltp75/extension/zalo/call/CallRecorder$$ExternalSyntheticLambda5;",
+        "Ltp75/extension/zalo/call/CallRecorder$1;",
+        "Ltp75/extension/zalo/call/CallRecorder;",
+        "Ltp75/extension/zalo/call/CallRecordingUi$1;",
+        "Ltp75/extension/zalo/call/CallRecordingUi$2;",
+        "Ltp75/extension/zalo/call/CallRecordingUi;",
+        "Ltp75/extension/zalo/call/PcmWave;",
+        "Ltp75/extension/zalo/call/RecordingSaver$Target;",
+        "Ltp75/extension/zalo/call/RecordingSaver-IA;",
+        "Ltp75/extension/zalo/call/RecordingSaver;"
+      ],
+      "network_shell_loader_logger_calls": []
+    }
+  }
+}

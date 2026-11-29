@@ -1,4 +1,4 @@
-# Ghi âm tự động TP75 0.2.0
+# Ghi âm tự động TP75 0.2.1
 
 ## Bật và sử dụng
 
@@ -9,7 +9,8 @@ phần tương thích signer. Nếu chỉ chọn TP75 Settings thì không hiệ
 1. Trong Morphe tải lại nguồn TP75 và patch **APK/APKM Zalo gốc**, không patch đè
    APK đã sửa bằng nguồn khác. Kiểm tra sao lưu trước bước cài đặt nếu cần gỡ app.
 2. Vào Cá nhân → Cài đặt → TP75 Settings. Bật **Tự động ghi âm cuộc gọi 1–1**.
-   Mặc định tắt; Đóng hoặc bấm Back giữ trạng thái vừa chọn.
+   Trang mở toàn màn hình; nút quay lại trên thanh tiêu đề hoặc Back của Android
+   đưa về Cài đặt Zalo và giữ trạng thái vừa chọn. Mặc định công tắc tắt.
 3. Thử gọi một tài khoản thử. Khi đang đổ chuông chưa bắt đầu ghi. Khi kết nối,
    recorder native được yêu cầu bắt đầu; logo Zalo trên màn gọi nhấp đỏ và có
    **REC mm:ss**. Bộ đếm dùng đồng hồ monotonic, không phụ thuộc chỉnh giờ máy.
@@ -54,10 +55,11 @@ payload được giữ dưới dạng WAV. Nếu cả hai cách lưu lỗi, gi�
 | Bật lại sau kết thúc | Không ghi khi không có cuộc gọi |
 | Hai cuộc gọi liên tiếp | Không lẫn đoạn, không tự chạy bởi callback cũ |
 | Thu nhỏ, mở lại, xoay màn hình | Không nhân bản REC/animation; nghe file để kiểm liên tục |
-| Sáng/tối | Icon TP75 khớp icon Quyền riêng tư, nền/mũi tên khớp Zalo; REC đọc được |
+| Sáng/tối | Icon TP75 xanh theo dòng Quyền riêng tư, không đen; trang TP75 kín màn, đúng màu, không nền mờ; REC đọc được |
+| Vào trang TP75 và quay lại | Tiêu đề/nút quay lại hiện đủ; Back hệ thống và nút quay lại về Zalo, không đổi công tắc; kiểm cả điều hướng cử chỉ |
 | Encoder không hỗ trợ / lưu thất bại | WAV dự phòng hoặc thông báo lỗi; không báo thành công giả |
 | Bluetooth, loa ngoài, chuyển video/reconnect | Ghi kết quả thực tế; hiện chưa bảo đảm hỗ trợ |
 
-Đã có kiểm tra JVM cho state guard, WAV parser và nạp bundle/dependency. Chưa có
+Đã có kiểm tra JVM cho palette icon nền sáng/tối, state guard, WAV parser và nạp bundle/dependency. Chưa có
 APK Zalo/thiết bị Android để chạy bài nghiệm thu này. Không dùng các test JVM làm
 bằng chứng phần native recorder, MediaCodec, màu icon hoặc overlay đã chạy đúng.

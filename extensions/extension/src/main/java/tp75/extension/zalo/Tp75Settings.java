@@ -1,23 +1,15 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package tp75.extension.zalo;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.LinearLayout;
-import android.widget.Switch;
-import tp75.extension.zalo.call.CallRecorder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.Locale;
+
 
 /** TP75 settings entry, native icon appearance and optional automatic recording switch. */
 public final class Tp75Settings {
@@ -56,103 +48,48 @@ public final class Tp75Settings {
             row.setFocusable(true);
             row.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            row.setOnClickListener(view -> show(context));
+            row.setOnClickListener(view -> Tp75SettingsPage.show(context, anchor));
             parent.addView(row, parent.indexOfChild(anchor) + 1);
+            // Zalo applies some icon appearance while laying out the native row.
+            row.post(() -> matchNativeIcon(icon, anchor));
         } catch (ReflectiveOperationException | RuntimeException incompatibleHost) {
             // A changed Zalo widget ABI must not crash the host settings screen.
             // Never fall back to an unrelated icon or a text-character chevron.
         }
     }
 
-    private static ImageView leadingIcon(View view) {
-        if (view instanceof ImageView && ((ImageView) view).getDrawable() != null
-                && view.getVisibility() == View.VISIBLE
-                && ((ImageView) view).getDrawable().getIntrinsicWidth() >= dp(view.getContext(), 20)) {
-            return (ImageView) view; // Exclude the smaller trailing chevron.
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                ImageView icon = leadingIcon(group.getChildAt(i));
-                if (icon != null) return icon;
-            }
-        }
-        return null;
-    }
-
     private static void matchNativeIcon(ImageView icon, View anchor) {
-        ImageView sample = leadingIcon(anchor);
-        if (sample == null) return;
-        // Copy what the neighboring Zalo row actually renders, not a theme attribute guess.
-        if (sample.getImageTintList() != null) {
-            icon.setImageTintList(sample.getImageTintList());
-            icon.setImageTintMode(sample.getImageTintMode());
-            return;
-        }
-        if (sample.getColorFilter() != null) {
-            icon.setColorFilter(sample.getColorFilter());
-            return;
-        }
-        // Zalo can put the color directly inside the vector rather than ImageView tint.
-        Drawable drawable = sample.getDrawable();
-        Bitmap bitmap = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888);
-        Rect bounds = new Rect(drawable.getBounds());
-        try {
-            drawable.setBounds(0, 0, 48, 48);
-            drawable.draw(new Canvas(bitmap));
-            java.util.HashMap<Integer, Integer> counts = new java.util.HashMap<>();
-            int chosen = Color.TRANSPARENT;
-            int largest = 0;
-            for (int y = 0; y < 48; y++) for (int x = 0; x < 48; x++) {
-                int pixel = bitmap.getPixel(x, y);
-                if (Color.alpha(pixel) < 128) continue;
-                int color = pixel | 0xff000000;
-                int count = counts.containsKey(color) ? counts.get(color) + 1 : 1;
-                counts.put(color, count);
-                if (count > largest) { chosen = color; largest = count; }
+        int fallback = Tp75SettingsPage.isDark(anchor) ? 0xFF3D8BFF : 0xFF0068FF;
+        int chosen = fallback;
+        int width = Math.min(anchor.getWidth(), dp(anchor.getContext(), 64));
+        int height = Math.min(anchor.getHeight(), dp(anchor.getContext(), 96));
+        if (width > 0 && height > 0) {
+            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            try {
+                Canvas canvas = new Canvas(bitmap);
+                if (anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+                    canvas.translate(width - anchor.getWidth(), 0);
+                }
+                // Render only the leading slot. This includes custom native Views,
+                // drawable tint, ImageView filters and theme transforms, without
+                // requiring the leading element to be an ImageView.
+                anchor.draw(canvas);
+                int[] pixels = new int[width * height];
+                bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+                chosen = IconPalette.leadingColor(pixels, fallback);
+            } catch (RuntimeException incompatibleDrawable) {
+                // Keep the visible Zalo-style blue fallback, never the default black vector.
+            } finally {
+                bitmap.recycle();
             }
-            if (largest > 0) icon.setImageTintList(ColorStateList.valueOf(chosen));
-        } finally {
-            drawable.setBounds(bounds);
-            bitmap.recycle();
         }
+        icon.clearColorFilter();
+        icon.setImageTintList(ColorStateList.valueOf(chosen));
+        icon.setImageTintMode(android.graphics.PorterDuff.Mode.SRC_IN);
     }
 
     // Rewritten to true only when Automatic call recording is included in the APK.
     public static boolean hasCallRecording() { return false; }
-
-    private static void show(Context context) {
-        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
-        boolean vietnamese = "vi".equals(locale.getLanguage());
-        LinearLayout content = new LinearLayout(context);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(context, 24), dp(context, 12), dp(context, 24), dp(context, 12));
-        TextView info = new TextView(context);
-        info.setText("TP75 · 0.2.0");
-        content.addView(info);
-        if (hasCallRecording()) {
-            Switch toggle = new Switch(context);
-            toggle.setText(vietnamese ? "Tự động ghi âm cuộc gọi 1–1" : "Automatically record 1-to-1 calls");
-            toggle.setMinHeight(dp(context, 48));
-            toggle.setChecked(CallRecorder.enabled(context));
-            toggle.setOnCheckedChangeListener((button, checked) -> CallRecorder.setEnabled(context, checked));
-            content.addView(toggle, new LinearLayout.LayoutParams(-1, -2));
-            TextView note = new TextView(context);
-            note.setText(vietnamese
-                ? "Khi bật: ghi sau khi kết nối, dừng và lưu khi kết thúc. Tắt sẽ dừng bản đang ghi.\nLưu tại Music/TP75Recordings."
-                : "When enabled: record connected calls and save when they end. Turning off stops the current recording.\nSaved in Music/TP75Recordings.");
-            content.addView(note);
-        } else {
-            TextView note = new TextView(context);
-            note.setText(vietnamese ? "Chưa chọn bản vá ghi âm cuộc gọi." : "Call recording patch is not selected.");
-            content.addView(note);
-        }
-        new AlertDialog.Builder(context)
-            .setTitle(TITLE)
-            .setView(content)
-            .setPositiveButton(vietnamese ? "Đóng" : "Close", (dialog, which) -> dialog.dismiss())
-            .show();
-    }
 
     private static int dp(Context context, int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
