@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.2 — 2026-11-29
+
+- Sửa lỗi separator 0.6.1 chỉ có phía dưới TP75: thêm vạch phía trên, ngăn Quyền riêng tư với TP75, canh mép chữ.
+- Sửa tiêu đề TP75 còn bị phóng 18/16 và ép bold: lấy trực tiếp typography của tiêu đề Cài đặt/Settings native đang hiển thị. Nếu không tìm được thì dùng cỡ/kiểu chữ dòng native, không phóng lớn.
+- Chữ dòng giữ cách lấy từ list_title Zalo; không giảm tùy tiện các công tắc hay mô tả.
+- Đối chiếu hai ảnh người dùng chỉ ra lỗi; chưa có ảnh Android chạy bản 0.6.2 để xác minh kết quả.
+
 ## 0.6.1 — 2026-11-29
 
 - Cỡ chữ dòng Cài đặt TP75 lấy từ TextView list_title của dòng cài đặt Zalo gốc, thay vì luôn đặt 16sp.

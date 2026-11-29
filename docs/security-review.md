@@ -1,3 +1,8 @@
+> **0.6.2** sửa vị trí separator và cách lấy font tiêu đề theo ảnh người dùng.
+> Chỉ đọc thuộc tính TextView trong cây view hiện tại, không thêm hook tính năng,
+> quyền, mạng hoặc logger. [Kiểm tra tĩnh](verification-0.6.2.json);
+> chưa chạy/chụp Android cho bản sửa này.
+
 > **0.6.1** đổi cách dựng chữ theo thuộc tính TextView native và thêm divider
 > dưới dòng cài đặt TP75 bằng foreground của dòng;
 > không thêm hook tính năng, quyền hoặc API mạng. Build/kiểm tĩnh trong

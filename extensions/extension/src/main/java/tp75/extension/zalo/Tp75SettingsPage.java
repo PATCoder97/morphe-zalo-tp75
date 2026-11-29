@@ -31,6 +31,7 @@ public final class Tp75SettingsPage {
 
     public static void show(Context context, View anchor) {
         Typography typography = new Typography(anchor);
+        Typography headerTypography = Typography.header(anchor, typography);
         boolean dark = isDark(anchor);
         boolean vi = "vi".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage());
         int surface = themeColor(context, "layer_background", dark ? 0xff161616 : Color.WHITE);
@@ -60,9 +61,8 @@ public final class Tp75SettingsPage {
         back.setContentDescription(vi ? "Quay lại" : "Back");
         back.setOnClickListener(view -> page.dismiss());
         bar.addView(back, new LinearLayout.LayoutParams(dp(context, 48), -1));
-        TextView title = typography.label(context, Tp75Settings.title(context), Color.WHITE, 18);
+        TextView title = headerTypography.label(context, Tp75Settings.title(context), Color.WHITE, 16);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        title.setTypeface(title.getTypeface(), Typeface.BOLD);
         title.setPadding(dp(context, 8), 0, dp(context, 16), 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, -1, 1));
         screen.addView(bar, new LinearLayout.LayoutParams(-1, dp(context, 48)));
@@ -177,7 +177,7 @@ public final class Tp75SettingsPage {
             note(content, context, typography, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
         group(content, context, typography, vi ? "Thông tin phiên bản" : "Version information", groupTitle, section);
-        note(content, context, typography, "TP75 · 0.6.1", secondary);
+        note(content, context, typography, "TP75 · 0.6.2", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);
@@ -327,10 +327,9 @@ public final class Tp75SettingsPage {
         private final float lineSpacingExtra;
         private final float lineSpacingMultiplier;
 
-        Typography(View anchor) {
-            int id = anchor.getResources().getIdentifier("list_title", "id", anchor.getContext().getPackageName());
-            View candidate = id == 0 ? null : anchor.findViewById(id);
-            TextView source = candidate instanceof TextView ? (TextView) candidate : null;
+        Typography(View anchor) { this(bodyTitle(anchor)); }
+
+        private Typography(TextView source) {
             float measured = source == null ? 0 : source.getTextSize();
             boolean valid = Float.isFinite(measured) && measured > 0;
             bodyPx = valid ? measured : 0;
@@ -340,6 +339,40 @@ public final class Tp75SettingsPage {
             includeFontPadding = !valid || source.getIncludeFontPadding();
             lineSpacingExtra = valid ? source.getLineSpacingExtra() : 0;
             lineSpacingMultiplier = valid ? source.getLineSpacingMultiplier() : 1;
+        }
+
+        private static TextView bodyTitle(View anchor) {
+            int id = anchor.getResources().getIdentifier("list_title", "id", anchor.getContext().getPackageName());
+            View candidate = id == 0 ? null : anchor.findViewById(id);
+            return candidate instanceof TextView ? (TextView) candidate : null;
+        }
+
+        static Typography header(View anchor, Typography fallback) {
+            int[] position = new int[2];
+            anchor.getLocationOnScreen(position);
+            TextView nativeTitle = findHeader(anchor.getRootView(), position[1], 0);
+            return nativeTitle == null ? fallback : new Typography(nativeTitle);
+        }
+
+        private static TextView findHeader(View view, int above, int depth) {
+            if (depth > 32 || !view.isShown()) return null;
+            if (view instanceof TextView) {
+                TextView text = (TextView) view;
+                String caption = text.getText().toString().trim();
+                if (caption.equals("Cài đặt") || caption.equals("Settings")) {
+                    int[] position = new int[2];
+                    text.getLocationOnScreen(position);
+                    if (position[1] < above && text.getTextSize() > 0) return text;
+                }
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    TextView match = findHeader(group.getChildAt(index), above, depth + 1);
+                    if (match != null) return match;
+                }
+            }
+            return null;
         }
 
         TextView label(Context context, String value, int color, int fallbackSp) {
