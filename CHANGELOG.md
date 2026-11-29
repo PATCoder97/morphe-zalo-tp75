@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+
+- Thêm bốn patch quảng cáo với công tắc runtime riêng: Tin nhắn, Nhật ký, đề xuất Video, thông báo Story/Video.
+- Trang TP75 chia nhóm kiểu Nezumi, dùng dòng/công tắc/font và tài nguyên theme Zalo khi có.
+- Chỉ hiện công tắc của patch đã chọn; mặc định quảng cáo bật, ghi âm tắt.
+- Kiểm tra policy/guard và chèn gate thông báo bằng fixture; chưa kiểm thử APK/Android thực tế.
+
 ## 0.2.2 — 2026-11-29
 
 - Chuyển REC xuống dưới thời gian cuộc gọi thoại/video theo bố cục Nezumi.

@@ -45,6 +45,22 @@ Nezumi v1.8.1 `CallRecordingUi.java` (`placeLabel`, `release`, `repoint`), repla
 TP75's logo-relative overlay. It handles the declared audio/video layouts and
 hides REC when no supported timer is visible.
 
+Version 0.3.0 adapts Nezumi v1.8.1 `HideMessageAdsPatch.kt`,
+`HideFeedAdsPatch.kt` and `FeedAds.java` (feed type 0x51). The TP75 registry/logger
+and settings references are replaced with TP75 runtime switches and availability stubs.
+
+Video-section fingerprint/holder handling derives from Zeldris v1.14.0
+`HideNewsfeedPromotionsPatch.kt` / `NewsfeedPromotions.java`; TP75 only hides
+suggested-video sections via a separate switch and restores recycled views.
+Notification-arm fingerprints derive from `notif/Fingerprints.kt` /
+`FilterPromoNotificationsPatch.kt`. TP75 replaces unconditional removal with
+a switch gate that preserves the original channel assignment when disabled.
+These changes target only the pinned 26.11.01 ABI; no upstream binary is copied.
+
+The settings groups/native rows are based on the previously attributed Nezumi
+page and Zeldris toggle APIs; TP75 owns the labels, conditional feature list and
+persistent switches. No ad SDK, logger, telemetry suppression or OA hiding is included.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

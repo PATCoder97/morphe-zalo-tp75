@@ -1,11 +1,15 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.2.2** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.3.0** có:
 
 - **TP75 Settings**: dòng cài đặt native, icon bánh răng Zalo; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
   icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
 - Bấm TP75 Settings mở trang toàn màn hình như Nezumi, có tiêu đề, nút quay lại
-  và công tắc native Zalo khi có API tương ứng; không còn AlertDialog dạng popup.
+  và các nhóm Quảng cáo/Cuộc gọi/Thông tin. Dùng dòng, công tắc và font native Zalo
+  khi có API tương ứng; không còn AlertDialog dạng popup.
+- **Quảng cáo và đề xuất**: bốn công tắc riêng cho quảng cáo Tin nhắn, quảng cáo
+  Nhật ký, đề xuất Zalo Video và thông báo quảng bá Story/Video. Mặc định bật nếu
+  đã chọn patch tương ứng trong Morphe. [Hướng dẫn và nghiệm thu](docs/ads-and-settings.md).
 - **Automatic call recording**: ghi cuộc gọi 1–1 sau khi kết nối nếu đã bật công tắc
   trong TP75 Settings. Mặc định **tắt**, lưu lựa chọn cục bộ qua lần mở ứng dụng.
 - Khi đang ghi: logo Zalo trên màn gọi nhấp đỏ; dòng **REC mm:ss** nằm ngay dưới
@@ -40,9 +44,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.2/tp75-patches-0.2.2.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.2/tp75-patches-0.2.2.mpp.sha256)
-· [Release v0.2.2](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.2.2)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.3.0/tp75-patches-0.3.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.3.0/tp75-patches-0.3.0.mpp.sha256)
+· [Release v0.3.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.3.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -50,14 +54,15 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.2.2 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.3.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
 
 1. Chuẩn bị APK/APKM Zalo gốc đúng phiên bản/kiến trúc, dữ liệu thử đã sao lưu.
-2. Thêm nguồn hoặc nhập `.mpp`, chọn **Automatic call recording** (tự kéo theo
-   **TP75 Settings**), patch APK/APKM gốc. Chỉ chọn Settings thì không có công tắc ghi âm.
+2. Thêm nguồn hoặc nhập `.mpp`, chọn bốn patch quảng cáo và **Automatic call recording**
+   nếu cần ghi âm (tự kéo theo **TP75 Settings**), patch APK/APKM gốc.
+   Trang TP75 chỉ hiện công tắc cho các patch đã chọn.
 3. Cài bản thử; vào Cá nhân → Cài đặt → TP75 Settings, vào trang riêng có nút quay lại. Bật **Tự động ghi âm cuộc gọi 1–1**.
    Thực hiện cuộc gọi thử, kiểm logo đỏ/REC và file nghe lại được sau khi kết thúc.
 4. Ra/vào màn hình nhiều lần: chỉ có một dòng TP75; thử sáng/tối, cỡ chữ lớn và Việt/Anh.
@@ -94,9 +99,11 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.2.2.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.3.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
-kiểm đúng hai patch hiển thị/dependency và hai phần DEX. Có kiểm tra JVM cho bảng màu icon trên nền sáng/tối,
+kiểm đúng sáu patch hiển thị/dependency và hai phần DEX. Có kiểm tra policy giữ
+bài thường/đối tượng lạ, gate thông báo chỉ Story/Video và bảo toàn branch/channel
+khi tắt công tắc. Có kiểm tra JVM cho bảng màu icon trên nền sáng/tối,
 trạng thái tắt/chờ kết nối/kết thúc/callback trễ và WAV PCM16 hợp lệ/bị lỗi. Nó không thay thế
 kiểm thử trên Android. Dependency công cụ không được đóng vào `.mpp`.
 

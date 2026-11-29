@@ -23,6 +23,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import java.util.Locale;
 import tp75.extension.zalo.call.CallRecorder;
+import tp75.extension.zalo.ads.AdHooks;
 
 /** A full-window page like Nezumi, not an AlertDialog/card popup. */
 public final class Tp75SettingsPage {
@@ -31,9 +32,10 @@ public final class Tp75SettingsPage {
     public static void show(Context context, View anchor) {
         boolean dark = isDark(anchor);
         boolean vi = "vi".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage());
-        int surface = dark ? 0xff161616 : Color.WHITE;
+        int surface = themeColor(context, "background_01", dark ? 0xff161616 : Color.WHITE);
         int text = dark ? 0xffeeeeee : 0xff222222;
         int secondary = dark ? 0xffb8b8b8 : 0xff606060;
+        int section = themeColor(context, "background_02", dark ? 0xff080808 : 0xfff2f3f5);
         int header = dark ? 0xff202020 : themeColor(context, "header_blue_container", 0xff008dfa);
 
         Dialog page = new Dialog(context);
@@ -67,32 +69,56 @@ public final class Tp75SettingsPage {
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
+        boolean hasAds = Tp75Settings.hasMessageAds() || Tp75Settings.hasFeedAds()
+            || Tp75Settings.hasSuggestedVideos() || Tp75Settings.hasPromoNotifications();
+        if (hasAds) {
+            group(content, context, vi ? "Quảng cáo và đề xuất" : "Ads and suggestions", secondary, section);
+            if (Tp75Settings.hasMessageAds()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn quảng cáo Tin nhắn" : "Hide chat list ads",
+                    "zds_ic_hide_line_24", AdHooks.enabled(context, AdHooks.MESSAGES), text,
+                    (button, checked) -> AdHooks.setEnabled(context, AdHooks.MESSAGES, checked)));
+            }
+            if (Tp75Settings.hasFeedAds()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn quảng cáo Nhật ký" : "Hide feed ads",
+                    "zds_ic_new_feed_line_24", AdHooks.enabled(context, AdHooks.FEED), text,
+                    (button, checked) -> AdHooks.setEnabled(context, AdHooks.FEED, checked)));
+            }
+            if (Tp75Settings.hasSuggestedVideos()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn đề xuất Zalo Video" : "Hide suggested Zalo Video",
+                    "zds_ic_video_line_24", AdHooks.enabled(context, AdHooks.VIDEOS), text,
+                    (button, checked) -> AdHooks.setEnabled(context, AdHooks.VIDEOS, checked)));
+            }
+            if (Tp75Settings.hasPromoNotifications()) {
+                content.addView(toggleRow(context, anchor, vi ? "Lọc thông báo quảng bá" : "Filter promotional notifications",
+                    "zds_ic_notif_line_24", AdHooks.enabled(context, AdHooks.NOTIFICATIONS), text,
+                    (button, checked) -> AdHooks.setEnabled(context, AdHooks.NOTIFICATIONS, checked)));
+            }
+            note(content, context, vi
+                ? "Tải lại Tin nhắn/Nhật ký hoặc mở lại Zalo để cập nhật nội dung. Lọc thông báo chỉ áp dụng cho thông báo Nhật ký, Story và Zalo Video mới."
+                : "Refresh Messages/Feed or reopen Zalo to update content. Notification filtering applies to new Timeline, Story and Zalo Video notifications.", secondary);
+        }
         if (Tp75Settings.hasCallRecording()) {
-            TextView group = label(context, vi ? "Ghi âm cuộc gọi" : "Call recording", secondary, 14);
-            group.setPadding(dp(context, 20), dp(context, 24), dp(context, 20), dp(context, 12));
-            content.addView(group);
-            content.addView(recordingRow(context, anchor, vi, text), new LinearLayout.LayoutParams(-1, -2));
-            TextView note = label(context, vi
-                ? "Ghi sau khi cuộc gọi 1–1 kết nối. Khi đang ghi, logo Zalo nhấp đỏ và hiện REC. Tắt sẽ dừng và lưu đoạn đã thu."
-                : "Record connected 1-to-1 calls. A red Zalo logo and REC indicate recording. Turning off stops and saves the current segment.",
-                secondary, 14);
-            note.setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 24));
-            content.addView(note);
+            group(content, context, vi ? "Cuộc gọi" : "Calls", secondary, section);
+            content.addView(toggleRow(context, anchor,
+                vi ? "Tự động ghi âm cuộc gọi 1–1" : "Automatically record 1-to-1 calls",
+                "zds_ic_call_line_24", CallRecorder.enabled(context), text,
+                (button, checked) -> CallRecorder.setEnabled(context, checked)));
+            note(content, context, vi
+                ? "Ghi sau khi kết nối. Khi ghi: logo đỏ, REC dưới thời gian cuộc gọi. Tắt để dừng và lưu đoạn đã thu."
+                : "Record connected calls. A red logo and REC below the call timer indicate recording. Turn off to stop and save the segment.", secondary);
             TextView storage = label(context, vi ? "Nơi lưu bản ghi" : "Recording location", text, 16);
-            storage.setPadding(dp(context, 20), 0, dp(context, 20), dp(context, 8));
+            storage.setPadding(dp(context, 20), dp(context, 8), dp(context, 20), dp(context, 8));
             content.addView(storage);
             TextView path = label(context, "Music/TP75Recordings", secondary, 14);
             path.setTextIsSelectable(true);
-            path.setPadding(dp(context, 20), 0, dp(context, 20), dp(context, 24));
+            path.setPadding(dp(context, 20), 0, dp(context, 20), dp(context, 20));
             content.addView(path);
-        } else {
-            TextView empty = label(context, vi ? "Chưa chọn bản vá ghi âm cuộc gọi." : "Call recording patch is not selected.", text, 16);
-            empty.setPadding(dp(context, 20), dp(context, 24), dp(context, 20), dp(context, 24));
-            content.addView(empty);
         }
-        TextView version = label(context, "TP75 · 0.2.2", secondary, 13);
-        version.setPadding(dp(context, 20), dp(context, 16), dp(context, 20), dp(context, 24));
-        content.addView(version);
+        if (!hasAds && !Tp75Settings.hasCallRecording()) {
+            note(content, context, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
+        }
+        group(content, context, vi ? "Thông tin" : "About", secondary, section);
+        note(content, context, "TP75 · 0.3.0", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);
@@ -127,17 +153,42 @@ public final class Tp75SettingsPage {
         screen.requestApplyInsets();
     }
 
-    private static View recordingRow(Context context, View anchor, boolean vi, int color) {
-        String caption = vi ? "Tự động ghi âm cuộc gọi 1–1" : "Automatically record 1-to-1 calls";
+    private static void group(LinearLayout content, Context context, String caption, int color, int section) {
+        View gap = new View(context);
+        gap.setBackgroundColor(section);
+        content.addView(gap, new LinearLayout.LayoutParams(-1, dp(context, 10)));
+        TextView heading = label(context, caption, color, 14);
+        heading.setPadding(dp(context, 20), dp(context, 16), dp(context, 20), dp(context, 8));
+        content.addView(heading);
+    }
+
+    private static void note(LinearLayout content, Context context, String caption, int color) {
+        TextView note = label(context, caption, color, 14);
+        note.setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 20));
+        content.addView(note);
+    }
+
+    private static View toggleRow(Context context, View anchor, String caption, String iconName,
+                                  boolean checked, int color, CompoundButton.OnCheckedChangeListener listener) {
         try {
             Class<?> rowClass = anchor.getClass();
             View row = (View) rowClass.getConstructor(Context.class).newInstance(context);
             rowClass.getMethod("setTitle", CharSequence.class).invoke(row, caption);
             rowClass.getMethod("setShowChevronRight", boolean.class).invoke(row, false);
-            rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.GONE);
-            rowClass.getMethod("setSwitch", boolean.class).invoke(row, CallRecorder.enabled(context));
-            rowClass.getMethod("setCheckedChangeListener", CompoundButton.OnCheckedChangeListener.class)
-                .invoke(row, (CompoundButton.OnCheckedChangeListener) (button, checked) -> CallRecorder.setEnabled(context, checked));
+            int iconId = context.getResources().getIdentifier(iconName, "drawable", context.getPackageName());
+            if (iconId != 0) {
+                android.widget.ImageView icon = new android.widget.ImageView(context);
+                icon.setLayoutParams(new android.widget.FrameLayout.LayoutParams(dp(context, 24), dp(context, 24)));
+                icon.setImageResource(iconId);
+                icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                Tp75Settings.matchNativeIcon(icon, anchor);
+                rowClass.getMethod("m", View.class).invoke(row, icon);
+                rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.VISIBLE);
+                row.post(() -> Tp75Settings.matchNativeIcon(icon, anchor));
+            } else rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.GONE);
+            rowClass.getMethod("setSwitch", boolean.class).invoke(row, checked);
+            rowClass.getMethod("setCheckedChangeListener", CompoundButton.OnCheckedChangeListener.class).invoke(row, listener);
+            row.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
             return row;
         } catch (ReflectiveOperationException | RuntimeException unavailableNativeSwitch) {
             Switch fallback = new Switch(context);
@@ -145,8 +196,8 @@ public final class Tp75SettingsPage {
             fallback.setTextColor(color);
             fallback.setMinHeight(dp(context, 56));
             fallback.setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 12));
-            fallback.setChecked(CallRecorder.enabled(context));
-            fallback.setOnCheckedChangeListener((button, checked) -> CallRecorder.setEnabled(context, checked));
+            fallback.setChecked(checked);
+            fallback.setOnCheckedChangeListener(listener);
             return fallback;
         }
     }
@@ -172,7 +223,13 @@ public final class Tp75SettingsPage {
     }
 
     private static TextView label(Context context, String value, int color, int size) {
-        TextView text = new TextView(context);
+        TextView text;
+        try {
+            text = (TextView) Class.forName("com.zing.zalo.ui.widget.RobotoTextView")
+                .getConstructor(Context.class).newInstance(context);
+        } catch (ReflectiveOperationException | RuntimeException unavailableNativeFont) {
+            text = new TextView(context);
+        }
         text.setText(value);
         text.setTextColor(color);
         text.setTextSize(size);

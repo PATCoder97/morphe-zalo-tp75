@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = "https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/"
-SHA256 = "4afd15d05be153eb7a2e792ccb32bc263eb3b314cce5e3c681e132d511071a60"
+SHA256 = "6fc25380ff64b3788dc7e26187efb6f67dbf003e7ba10bf450127b19fb7a020f"
 
 
 def fetch(url):
@@ -28,8 +28,9 @@ def main():
         raise SystemExit("JDK 17+ required to check Morphe's actual Java date parser")
     local = json.loads((ROOT / "patches-bundle.json").read_text())
     catalog = json.loads((ROOT / "patches-list.json").read_text())
-    assert local["version"] == catalog["version"] == "0.2.2"
-    assert {p["name"] for p in catalog["patches"]} == {"TP75 Settings", "Automatic call recording"}
+    assert local["version"] == catalog["version"] == "0.3.0"
+    assert {p["name"] for p in catalog["patches"]} == {"TP75 Settings", "Automatic call recording",
+        "Hide ads in Messages", "Hide feed ads", "Hide suggested Zalo Video", "Filter promo notifications"}
     assert catalog["patches"][0]["name"] == "TP75 Settings"
     manifests = {"local": local}
     if "--remote" in sys.argv[1:]:

@@ -58,7 +58,7 @@ public final class Tp75Settings {
         }
     }
 
-    private static void matchNativeIcon(ImageView icon, View anchor) {
+    static void matchNativeIcon(ImageView icon, View anchor) {
         int fallback = Tp75SettingsPage.isDark(anchor) ? 0xFF3D8BFF : 0xFF0068FF;
         int chosen = fallback;
         int width = Math.min(anchor.getWidth(), dp(anchor.getContext(), 64));
@@ -90,6 +90,10 @@ public final class Tp75Settings {
 
     // Rewritten to true only when Automatic call recording is included in the APK.
     public static boolean hasCallRecording() { return false; }
+    public static boolean hasMessageAds() { return false; }
+    public static boolean hasFeedAds() { return false; }
+    public static boolean hasSuggestedVideos() { return false; }
+    public static boolean hasPromoNotifications() { return false; }
 
     private static int dp(Context context, int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);

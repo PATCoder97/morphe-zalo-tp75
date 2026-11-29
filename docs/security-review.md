@@ -1,3 +1,8 @@
+> **0.3.0:** thêm hook quảng cáo và hai nhánh thông báo Story/Video có công tắc
+> runtime, theo mã nguồn Nezumi/Zeldris đã ghi nhận. Không thêm mạng, quyền hay logger.
+> Chỉ quét/tĩnh và test fixture; chưa audit/chạy APK Zalo đã áp dụng các hook mới.
+> Xem [phạm vi và bài nghiệm thu](ads-and-settings.md).
+
 > **0.2.1:** đổi UI sang trang toàn cửa sổ theo mô hình Nezumi, lấy palette từ vùng
 > leading icon đã render trong bộ nhớ, không chụp màn hình hoặc gửi hình ảnh. Giữ
 > nguyên cơ chế ghi âm; kiểm tra JVM/palette không xác minh được UI Android thực tế.
