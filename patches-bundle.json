@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T08:40:20",
-  "description": "TP75 Settings: thêm mục cài đặt TP75. Bản thử nghiệm, chưa kiểm thử trên Android.",
-  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.0/tp75-patches-0.1.0.mpp",
+  "created_at": "2026-11-29T08:59:04",
+  "description": "TP75 0.1.1: icon cài đặt và mũi tên native, theo theme Zalo. Bản thử nghiệm chưa kiểm thử Android.",
+  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.1/tp75-patches-0.1.1.mpp",
   "signature_download_url": "",
-  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.1.0",
-  "version": "0.1.0"
+  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.1.1",
+  "version": "0.1.1"
 }

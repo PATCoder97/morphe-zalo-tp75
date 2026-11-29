@@ -1,3 +1,8 @@
+> Báo cáo dưới đây áp dụng **0.1.0**. Bản **0.1.1** đổi extension giao diện sang
+> widget native, thêm reflection gọi setter của Zalo và đọc tài nguyên icon/theme.
+> Đã build/kiểm tra JVM; không có bằng chứng rebuild độc lập cho 0.1.1 hoặc kiểm
+> thử Android. SHA-256 0.1.1 nằm trong checksum asset release.
+
 # Rà soát TP75 0.1.0 — 29/11/2026
 
 Đối tượng: tệp release `tp75-patches-0.1.0.mpp` có SHA-256:

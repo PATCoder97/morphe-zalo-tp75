@@ -1,8 +1,13 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.1.0** chỉ thêm dòng
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.1.1** chỉ thêm dòng
 **TP75 Settings** vào Cài đặt Zalo, sau Quyền riêng tư. Bấm vào mở hộp thông tin;
 chưa thêm chặn quảng cáo, ghi âm, giữ tin thu hồi hoặc các tính năng khác.
+
+Dòng TP75 dùng widget cài đặt native của Zalo, icon `zds_ic_setting_line_24`,
+mũi tên phải native và màu icon từ theme Zalo; bỏ mũi tên ký tự của bản trước.
+Nếu API widget hoặc tài nguyên Zalo không khớp, dòng TP75 không được thêm để
+tránh làm lỗi màn Cài đặt. Chưa xác minh giao diện trên thiết bị thật.
 
 **Bản thử nghiệm: đã build/kiểm tra bundle, chưa patch APK Zalo thật hoặc chạy trên Android.**
 Chỉ khai báo Zalo **26.11.01 ARM64**, versionCode **261101901**, Android **10+**.
@@ -24,9 +29,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.0/tp75-patches-0.1.0.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.0/tp75-patches-0.1.0.mpp.sha256)
-· [Release v0.1.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.1.0)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.1/tp75-patches-0.1.1.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.1/tp75-patches-0.1.1.mpp.sha256)
+· [Release v0.1.1](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.1.1)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -34,7 +39,7 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.1.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.1.1 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
@@ -76,7 +81,7 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.1.0.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.1.1.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
 kiểm đúng một patch hiển thị, dependency ẩn và hai phần DEX. Nó không thay thế
 kiểm thử trên Android. Dependency công cụ không được đóng vào `.mpp`.

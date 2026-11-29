@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+- Dùng widget cài đặt native của Zalo cho dòng TP75.
+- Thêm icon cài đặt Zalo và mũi tên phải native; dùng màu theme Zalo.
+- Giữ kiểm tra trùng dòng và không làm lỗi host nếu API widget thay đổi.
+- Đã compile/kiểm bundle trên JVM; chưa xác minh UI Android.
+
 ## Sửa metadata nguồn — 2026-11-29
 
 - Bỏ đuôi `Z` ở `created_at` để Morphe đọc được bằng `LocalDateTime.parse`.
