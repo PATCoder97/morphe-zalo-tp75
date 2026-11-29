@@ -1,3 +1,8 @@
+> **0.6.1** đổi cách dựng chữ theo thuộc tính TextView native và thêm divider
+> dưới dòng cài đặt TP75 bằng foreground của dòng;
+> không thêm hook tính năng, quyền hoặc API mạng. Build/kiểm tĩnh trong
+> [verification-0.6.1.json](verification-0.6.1.json); chưa xác minh UI Android.
+
 > **0.6.0** thêm clone tùy chọn trong Morphe (mặc định không chọn), đổi manifest,
 > identity provider/permission/account và một số hằng self identity trong DEX.
 > Không đổi namespace lớp, không sao chép dữ liệu hay phiên của bản gốc.

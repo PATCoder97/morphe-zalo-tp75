@@ -5,6 +5,12 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -52,6 +58,7 @@ public final class Tp75Settings {
             row.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             row.setOnClickListener(view -> Tp75SettingsPage.show(context, anchor));
+            addEntryDivider(row);
             parent.addView(row, parent.indexOfChild(anchor) + 1);
             // Zalo applies some icon appearance while laying out the native row.
             row.post(() -> matchNativeIcon(icon, anchor));
@@ -59,6 +66,39 @@ public final class Tp75Settings {
             // A changed Zalo widget ABI must not crash the host settings screen.
             // Never fall back to an unrelated icon or a text-character chevron.
         }
+    }
+
+    private static void addEntryDivider(View row) {
+        int color = Tp75SettingsPage.themeColor(row.getContext(), "divider_01",
+            Tp75SettingsPage.isDark(row) ? 0xff353535 : 0xffe5e5e5);
+        int titleId = row.getResources().getIdentifier("list_title", "id", row.getContext().getPackageName());
+        Drawable line = new Drawable() {
+            private final Paint paint = new Paint();
+            private final Rect titleBounds = new Rect();
+
+            @Override public void draw(Canvas canvas) {
+                Rect bounds = getBounds();
+                boolean rtl = row.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                int start = dp(row.getContext(), 56);
+                View title = titleId == 0 ? null : row.findViewById(titleId);
+                if (row instanceof ViewGroup && title != null && title.getWidth() > 0) {
+                    title.getDrawingRect(titleBounds);
+                    ((ViewGroup) row).offsetDescendantRectToMyCoords(title, titleBounds);
+                    start = rtl ? row.getWidth() - titleBounds.right : titleBounds.left;
+                }
+                start = Math.max(0, Math.min(start, bounds.width()));
+                // Match the native title edge, leave the icon slot clear, and keep the row's layout.
+                canvas.drawRect(rtl ? bounds.left : bounds.left + start, bounds.bottom - 1,
+                    rtl ? bounds.right - start : bounds.right, bounds.bottom, paint);
+            }
+
+            @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); invalidateSelf(); }
+            @Override public void setColorFilter(ColorFilter filter) { paint.setColorFilter(filter); invalidateSelf(); }
+            @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+            { paint.setColor(color); }
+        };
+        Drawable foreground = row.getForeground();
+        row.setForeground(foreground == null ? line : new LayerDrawable(new Drawable[]{foreground, line}));
     }
 
     static void matchNativeIcon(ImageView icon, View anchor) {

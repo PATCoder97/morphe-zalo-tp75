@@ -1,4 +1,4 @@
-# Giao diện Cài đặt TP75 0.6.0
+# Giao diện Cài đặt TP75 0.6.1
 
 Mẫu chính: ảnh màn **Tin nhắn** Zalo nền tối người dùng gửi trong phiên làm việc
 29/11/2026. Tài liệu [Zalo Help về giao diện tối](https://help.zalo.me/huong-dan/chuyen-muc/quan-ly-tai-khoan-zalo/cac-setting/bat-giao-dien-toi-dark-mode-cua-zalo/)
@@ -8,15 +8,18 @@ không phải thông số chính thức của Zalo.
 
 | Thành phần | Triển khai |
 | --- | --- |
-| Thanh tiêu đề | 48dp, nút quay lại, tên trang 18sp đậm; lấy màu header của host |
-| Nhóm chức năng | Nhãn 14sp đậm, xanh nhạt ở nền tối/xanh ở nền sáng; lề 16dp |
+| Thanh tiêu đề | 48dp, nút quay lại, tên trang đậm, cỡ 18/16 lần chữ dòng native (fallback 18sp); lấy màu header của host |
+| Nhóm chức năng | Nhãn đậm cỡ 14/16 lần chữ dòng native (fallback 14sp), xanh nhạt ở nền tối/xanh ở nền sáng; lề 16dp |
 | Khoảng ngăn nhóm | 8dp, đen trên nền tối/xám nhạt trên nền sáng; không thêm khoảng trước nhóm đầu |
-| Tùy chọn bật/tắt | Dòng chữ 16sp/không icon, Switch tạo trực tiếp từ `com.zing.zalo.zdesign.component.Switch`, cao dòng tối thiểu 54dp |
-| Nội dung dài | Nhãn dùng RobotoTextView của host khi có, cho phép xuống dòng; mô tả phụ 14sp, cùng lề 16dp |
+| Tùy chọn bật/tắt | Dòng chữ lấy kích thước/typeface của `list_title` Zalo, không icon, Switch tạo trực tiếp từ `com.zing.zalo.zdesign.component.Switch`, cao dòng tối thiểu 54dp |
+| Nội dung dài | Nhãn dùng TextView sao chép typeface/kích thước từ host, cho phép xuống dòng; mô tả phụ cỡ 14/16 chữ dòng, cùng lề 16dp |
 | Vạch ngăn | Mảnh 1 pixel, lấy màu divider của host, bắt đầu từ lề 16dp |
 | API native không có | CompoundButton vẽ track 40×24dp, thumb 20dp/inset 2dp; màu `switch_on_track`/`switch_off_track`/`switch_handle` theo host, có fallback |
 
 Dòng **Cài đặt TP75** ở màn Cài đặt chính vẫn có bánh răng native và mũi tên phải.
+Bản 0.6.1 thêm đường ngăn 1 pixel dưới dòng, màu `divider_01` theo theme;
+điểm bắt đầu theo mép chữ native (hỗ trợ RTL), không kẻ qua vùng icon.
+Vẽ trên foreground của chính dòng để giữ layout cha và foreground có sẵn.
 Trang bên trong dùng bố cục không icon như màn Tin nhắn. Bản 0.5.0 thêm nhóm
 Ảnh và liên kết, công tắc đã xem/hiển thị nút trong nhóm Riêng tư. Các tùy chọn và hành vi
 lưu tức thời không thay đổi; xem [hướng dẫn tính năng](ads-and-settings.md) và
@@ -27,12 +30,20 @@ Switch native giữ drawable/tint của host, không bị TP75 ép tint. Bấm c
 nút đều đổi một lần; vùng bấm trailing tối thiểu 48dp. Fallback hỗ trợ RTL, trạng thái
 disabled và tắt animation theo hệ thống; hủy animator khi view rời cửa sổ.
 
+Bản 0.6.1 lấy mẫu chữ từ `list_title` của dòng Quyền riêng tư native dùng để mở
+trang TP75. Sao chép kích thước pixel, typeface, letter spacing, text scale X,
+font padding và line spacing; không nhân lại Android font scale. Các vai trò
+nhóm/mô tả/header theo tỷ lệ cũ của chữ dòng. Nếu thiếu mẫu native hợp lệ thì
+dùng fallback 16/14/18sp. Mở lại trang TP75 sau khi đổi cỡ chữ trong Zalo/hệ thống.
+
 ## Nghiệm thu trên thiết bị (chưa thực hiện)
 
 1. Patch APK/APKM gốc đúng Zalo 26.11.01 ARM64, cài bản thử và mở Cài đặt TP75.
 2. So với màn Tin nhắn trên cùng thiết bị/theme: lề trái, header, tiêu đề nhóm,
-   màu switch bật/tắt, độ cao dòng, vạch ngăn và khoảng cách nhóm phải hài hòa.
-3. Kiểm bấm trực tiếp nút và bấm chữ/khoảng trống chỉ đảo trạng thái một lần;
+   cỡ chữ/độ đậm so với dòng Quyền riêng tư native, màu switch bật/tắt, độ cao dòng, vạch ngăn và khoảng cách nhóm phải hài hòa.
+3. Ở màn cài đặt chính, kiểm vạch dưới TP75 canh mép chữ, đúng màu sáng/tối;
+   ra/vào nhiều lần không tạo dòng/vạch trùng và bấm vẫn mở đúng trang.
+   Kiểm bấm trực tiếp nút và bấm chữ/khoảng trống chỉ đảo trạng thái một lần;
    thử bàn phím/TalkBack đọc được nhãn và trạng thái. Bật/tắt từng mục, quay lại/mở lại, xác nhận trạng thái giữ nguyên và đúng chức năng.
 4. Thử sáng/tối, Việt/Anh, cỡ chữ 1.3 và màn ngang: nhãn không bị cắt, switch vẫn
    bấm được, cuộn hết trang, nút Back/system Back đưa về đúng màn trước.

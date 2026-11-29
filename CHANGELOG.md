@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 — 2026-11-29
+
+- Cỡ chữ dòng Cài đặt TP75 lấy từ TextView list_title của dòng cài đặt Zalo gốc, thay vì luôn đặt 16sp.
+- Sao chép typeface/letter spacing/font padding/line spacing; dùng kích thước pixel đã được host áp font scale để tránh nhân scale lại.
+- Mô tả/nhóm theo tỷ lệ 14/16, header 18/16 của chữ dòng. Nếu không đọc được mẫu native thì giữ fallback 16/14/18sp.
+- Thêm separator dưới dòng TP75 ngoài màn cài đặt chính, màu theo theme và canh mép chữ native, không bọc lại dòng trong layout mới.
+- Giữ switch, hook và preference. Đã compile và kiểm bundle; chưa đo/chụp so sánh UI trên Android.
+
 ## 0.6.0 — 2026-11-29
 
 - Thêm Nhân bản ứng dụng từ Nezumi v1.8.1, mặc định không chọn; tùy chọn tên gói và tên app tiếng Việt trong Morphe.
