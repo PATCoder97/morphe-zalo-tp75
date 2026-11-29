@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — 2026-11-29
+
+- Tách APK Zalo 26.11.01 có chữ ký đã xác minh để đối chiếu BaseSettingView, layout Tin nhắn và lifecycle ListItemSetting.
+- Bỏ Dialog/header/scroll/insets/dòng/switch tự dựng; mở subclass BaseSettingView qua navigator native Zalo.
+- Inflate header nhóm, separator và ListItemSetting từ setting_message_v2_view; chạy đủ onFinishInflate, dùng subtitle/switch/divider native.
+- Dòng TP75 ngoài cũng inflate native; bật divider Quyền riêng tư sau setup host, ẩn divider TP75 cuối nhóm.
+- Thêm kiểm native subclass trên DEX extension thật; sửa truyền host qua register range khi hàm gốc nhiều thanh ghi.
+- Giữ 13 bản vá và preference. Chưa có ảnh render Android để chứng minh khớp 100%.
+
 ## 0.7.0 — 2026-11-29
 
 - File ghi âm mới lấy tên hiển thị từ model cuộc gọi Zalo (b(Context), d() dự phòng), giữ chiều gọi và thời gian.

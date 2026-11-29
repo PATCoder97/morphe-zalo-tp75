@@ -1,15 +1,12 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.7.0** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.8.0** có:
 
-- **Cài đặt TP75**: dòng cài đặt native, icon bánh răng Zalo, vạch phân cách phía trên dòng canh mép chữ; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
-  icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
-- Bấm Cài đặt TP75 mở trang toàn màn hình như Nezumi, có tiêu đề, nút quay lại
-  và các nhóm Quảng cáo/Giao diện Tin nhắn/Riêng tư/Cuộc gọi/Thông tin.
-  Bố cục theo màn Tin nhắn Zalo: nhãn nhóm xanh, tùy chọn không icon, công tắc bên phải,
-  lề 16dp và ngăn nhóm rõ ràng. Cỡ/kiểu chữ dòng lấy trực tiếp từ dòng cài đặt gốc Zalo, tiêu đề lấy từ thanh Cài đặt gốc, mô tả theo tỷ lệ chữ dòng;
-  gọi trực tiếp Switch trong design system Zalo;
-  nếu thiếu thì dùng nút dự phòng cùng dáng 40×24dp, không dùng Switch Android mặc định; không còn AlertDialog dạng popup.
+- **Cài đặt TP75**: trang native `BaseSettingView` cùng stack điều hướng Zalo,
+  dùng header/Back/scroll/insets của host. Dòng, subtitle, switch, tiêu đề nhóm
+  và separator được inflate từ XML Tin nhắn gốc, không vẽ Dialog hoặc switch riêng.
+- Dòng TP75 bên ngoài cũng inflate từ layout cài đặt gốc; bật divider native dưới
+  Quyền riêng tư và không thêm gạch dưới TP75. [Phân tích nguyên nhân và bố cục](docs/settings-appearance.md).
 - **Quảng cáo và đề xuất**: bốn công tắc riêng cho quảng cáo Tin nhắn, quảng cáo
   Nhật ký, đề xuất Zalo Video và thông báo quảng bá Story/Video. Mặc định bật nếu
   đã chọn patch tương ứng trong Morphe. [Hướng dẫn và nghiệm thu](docs/ads-and-settings.md).
@@ -41,7 +38,8 @@ Nếu API widget/tài nguyên Zalo không khớp, dòng TP75 không được th�
 lỗi màn Cài đặt. Màu thực tế, độ rõ hai chiều và vị trí REC chưa được xác minh trên
 điện thoại. [Hướng dẫn ghi âm và bài nghiệm thu](docs/call-recording.md).
 
-**Bản thử nghiệm: đã build/kiểm tra bundle, chưa patch APK Zalo thật hoặc chạy trên Android.**
+**Bản thử nghiệm: đã build, kiểm JVM và thử áp 13 patch (có Clone) lên APK Zalo 26.11.01 ARM64 SDK24 có chữ ký xác minh. Chưa chạy UI trên Android.**
+[Kết quả và phạm vi](docs/verification-0.8.0.json).
 Chỉ khai báo Zalo **26.11.01 ARM64**, versionCode **261101901**, Android **10+**.
 Gói chưa ký chữ ký bundle. Không phải bản phát hành của MorpheApp hoặc Zalo.
 
@@ -61,9 +59,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.7.0/tp75-patches-0.7.0.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.7.0/tp75-patches-0.7.0.mpp.sha256)
-· [Release v0.7.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.7.0)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.8.0/tp75-patches-0.8.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.8.0/tp75-patches-0.8.0.mpp.sha256)
+· [Release v0.8.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.8.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -71,7 +69,7 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.7.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.8.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
@@ -117,7 +115,7 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.7.0.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.8.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
 kiểm đúng 13 patch hiển thị/dependency và hai phần DEX. Có fixture clone cho
 validation, class component, provider/permission/account identity và guard gói gốc. Kiểm URI/domain, bypass thủ công
@@ -147,5 +145,5 @@ Ghi âm dùng recorder native của cuộc gọi Zalo, tệp tạm trong cache v
 để xuất file; lấy tên từ model cuộc gọi Zalo để đặt tên bản ghi, không tự truy vấn
 Contacts Provider hoặc thêm quyền danh bạ. Không tự mở micro riêng. Kiểm tra này không bảo đảm luôn ghi đủ hai chiều.
 
-Không khẳng định an toàn tuyệt đối: chưa quét antivirus, kiểm tra lưu lượng, APK
-Zalo thật hoặc mọi dependency của công cụ build. Chưa có tự động phát hành/cập nhật.
+Không khẳng định an toàn tuyệt đối: chưa quét antivirus, kiểm tra lưu lượng,
+chạy Zalo đã vá trên Android hoặc audit mọi dependency của công cụ build. Chưa có tự động phát hành/cập nhật.

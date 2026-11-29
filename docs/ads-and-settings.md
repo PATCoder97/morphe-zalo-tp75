@@ -1,4 +1,4 @@
-# Quảng cáo và giao diện TP75 0.4.1
+# Quảng cáo và giao diện TP75 0.8.0
 
 ## Cài đặt và phạm vi
 
@@ -24,8 +24,8 @@ liệu/gỡ app có thể làm mất lựa chọn. Ghi âm vẫn mặc định t
 1. Mở Cá nhân → Cài đặt → Cài đặt TP75. Trang toàn cửa sổ có nút quay lại;
    bố trí nhóm theo chức năng đã chọn. Theo mẫu Tin nhắn Zalo: tiêu đề nhóm xanh,
    tùy chọn không có icon trái, công tắc native bên phải và vạch ngăn mảnh.
-2. Bật/tắt từng mục. Công tắc, dòng và font ưu tiên control native của Zalo;
-   màu nền/nhóm theo theme có fallback sáng/tối. Nút Back và nút quay lại giữ
+2. Bật/tắt từng mục. Công tắc, dòng/title/subtitle và nhóm inflate từ XML Tin nhắn gốc của Zalo;
+   trang chạy bằng BaseSettingView, không có UI dự phòng tự vẽ. Nút Back và nút quay lại giữ
    lựa chọn; không có bước Lưu riêng.
 3. Với Tin nhắn/Nhật ký/Video: tải lại danh sách, ra vào tab hoặc mở lại Zalo.
    Danh sách đang cache có thể chưa thay đổi ngay. Tắt công tắc rồi tải lại phải
@@ -66,6 +66,6 @@ liệu/gỡ app có thể làm mất lựa chọn. Ghi âm vẫn mặc định t
 | Quay lại/mở lại, khởi động lại Zalo | Lựa chọn còn giữ, ghi âm và REC của bản trước không thay đổi |
 
 Đã có kiểm tra JVM cho policy danh sách/holder, từ chối nhánh thông báo không hợp lệ,
-chèn gate giữ branch và gán channel khi tắt, nạp chín patch và dependency. Compile
+chèn gate giữ branch và gán channel khi tắt, nạp 13 patch và dependency. Compile
 và test fixture không chứng minh các fingerprint khớp APK thật hoặc UI đã đúng.
 Chưa có thiết bị/APK Zalo để chạy bài nghiệm thu này.

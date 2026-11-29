@@ -1,0 +1,27 @@
+{
+  "source": "https://d.apkpure.net/b/XAPK/com.zing.zalo?nc=arm64-v8a&sv=24&versionCode=261101901",
+  "package": "com.zing.zalo",
+  "version": "26.11.01",
+  "version_code": 261101901,
+  "variant_min_sdk": 24,
+  "variant_note": "Signed ARM64 Android 7+ variant. TP75 advertised target remains Android 10+; identical ABI/resources across variants not assumed.",
+  "xapk_sha256": "8dcf0abeadc328430dc43401599b69c8222aa9bd41703b599c9c0eaaf75e61a6",
+  "base_apk_sha256": "f4f3b33c41a86e0bd0bd32b54081afde76066b45284e3702facb1af9e43041a4",
+  "certificate_sha256": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+  "certificate_subject": "CN=zingtalk",
+  "signature_verified": true,
+  "decoded_resource_sha256": {
+    "base_setting_view.xml": "b16361861706612940b0227a3716dead43fbd4a48027bf235d6c94d530e4c9f8",
+    "setting_message_v2_view.xml": "f848a82c6cbbaecd9bf01339d115937be2b02767b9b3b6d5a1d4151031eb47a6",
+    "setting_v2_view.xml": "8becfffd04d9af36ca099ff4e66755975d9a4279ab2a267611202b6d1462308a"
+  },
+  "findings": [
+    "BaseSettingView.n5 inflates base_setting_view; inherited H5/e6 configure native ZdsActionBar, leading callback, edge-to-edge/insets.",
+    "setting_message_v2_view supplies native ListItemSetting rows, t_small_m section labels and 8dp SecondaryBackgroundColor group separators.",
+    "ListItemSetting.onFinishInflate initializes llRight before native setSwitch and checked-change listeners can be used.",
+    "Constructor-only row setup bypassed that lifecycle; custom TP75 Dialog/header/rows/notes used independent spacing and font rules.",
+    "Native ListItemSetting getDivider permits restoring the Privacy divider and hiding the final TP75 divider without custom drawing."
+  ],
+  "proprietary_apk_or_resources_committed": false,
+  "android_render_tested": false
+}

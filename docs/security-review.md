@@ -1,3 +1,12 @@
+> **0.8.0** thay UI tự dựng bằng native BaseSettingView và XML template của Zalo.
+> Guard kiểm ABI native trước khi đổi superclass placeholder; không sửa lớp base
+> dùng chung hoặc thêm quyền/manifest component. Host chỉ được chuyển bằng weak
+> reference giữa hai lệnh hook liên tiếp, rồi giữ theo vòng đời dòng UI.
+> APK ARM64 SDK24 tải từ APKPure được xác minh chữ ký; xem
+> [nguồn/phân tích](native-settings-audit.json), [giao diện](settings-appearance.md),
+> [kết quả kiểm tra](verification-0.8.0.json). Không khẳng định render khớp 100%
+> hoặc APK đã vá an toàn tuyệt đối từ kiểm tra tĩnh.
+
 > **0.7.0** đọc tên hiển thị từ model cuộc gọi Zalo để đặt tên file ghi âm mới.
 > Tên được giữ trong trạng thái của đoạn ghi và saver task, ghi trong filename,
 > MediaStore và toast báo lưu. Không tự truy vấn Contacts Provider hoặc thêm quyền

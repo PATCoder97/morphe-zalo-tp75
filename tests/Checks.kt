@@ -100,6 +100,7 @@ fun main(args: Array<String>) {
     rejects(fixture().apply { copyInto(this, 96, 64, 80) }) // Ambiguous patterns.
 
     val file = File(args.single())
+    checkNativeSettings(file)
     val patches = loadPatchesFromJar(setOf(file)).byPatchesFile.values.flatten()
     check(patches.map { it.name }.toSet() == setOf("Cài đặt TP75", "Tự động ghi âm cuộc gọi",
         "Ẩn quảng cáo Tin nhắn", "Ẩn quảng cáo Nhật ký", "Ẩn đề xuất Zalo Video", "Lọc thông báo Nhật ký và Video",

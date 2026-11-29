@@ -57,6 +57,7 @@ val tp75SettingsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
+        installNativeSettingsScreen()
         check(SettingsFingerprint.matchAll(1..1).size == 1) { "Expected one Zalo settings entry point" }
         val method = SettingsFingerprint.method
         val instructions = method.implementation!!.instructions.toList()
@@ -74,8 +75,10 @@ val tp75SettingsPatch = bytecodePatch(
             check(method.getInstruction<OneRegisterInstruction>(index + 3).opcode == Opcode.CHECK_CAST)
             val branch = method.getInstruction<OneRegisterInstruction>(index + 4)
             check(branch.opcode == Opcode.IF_EQZ && branch.registerA == anchor.registerA)
+            check(lookup.registerC < 16 && anchor.registerA < 16) { "Native settings view registers moved" }
             method.addInstructions(index + 5,
-                "invoke-static {v${lookup.registerC}, v${anchor.registerA}}, $target")
+                "invoke-static/range {p0 .. p0}, $SETTINGS->registerHost(Ljava/lang/Object;)V\n" +
+                    "invoke-static {v${lookup.registerC}, v${anchor.registerA}}, $target")
         }
     }
 }

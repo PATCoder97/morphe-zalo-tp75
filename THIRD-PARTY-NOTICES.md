@@ -93,6 +93,14 @@ name at recording start, captures it into the saver task at stop, and uses its
 own tested Unicode-normalizing filename helper. No upstream contact library,
 contact ID persistence, logger or recording browser is included.
 
+Version 0.8.0 replaces the custom Dialog page with a BaseSettingView subclass
+using the placeholder-superclass approach in Zeldris v1.14.0 ZeldrisSettingsPatch.kt
+and ZeldrisSettingsView.java. ABI and XML lifecycle were checked against a
+signature-verified Zalo 26.11.01 APK. TP75 inflates the installed host's Messages
+settings templates for rows, subtitles, headers and separators at runtime;
+no Zalo binary/resource XML is distributed in this repository or patch bundle.
+The custom fallback switch drawing code is removed from this version.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

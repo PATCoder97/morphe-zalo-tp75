@@ -1,0 +1,151 @@
+{
+  "version": "0.8.0",
+  "sha256": "61d7f4921dffb82f39e51fa4c54b0b45be1b4c8c649fed53df1ef8a039100653",
+  "android_render_tested": false,
+  "scope": "Native settings ABI and template lifecycle confirmed from signed SDK24 ARM64 APK, not a device rendering verification.",
+  "dex": {
+    "classes.dex": {
+      "class_count": 105,
+      "network_shell_loader_logger_contacts_calls": []
+    },
+    "extensions/extension.mpe": {
+      "class_count": 41,
+      "network_shell_loader_logger_contacts_calls": []
+    }
+  },
+  "apk_integration": {
+    "menu_only": {
+      "success": true,
+      "packageName": "com.zing.zalo",
+      "packageVersion": "26.11.01",
+      "isMount": false,
+      "appliedPatches": [
+        "Cài đặt TP75"
+      ],
+      "failedPatches": [],
+      "stepResults": [
+        {
+          "step": "PATCHING",
+          "success": true
+        },
+        {
+          "step": "REBUILDING",
+          "success": true
+        }
+      ]
+    },
+    "all_default": {
+      "success": true,
+      "packageName": "com.zing.zalo",
+      "packageVersion": "26.11.01",
+      "isMount": false,
+      "appliedPatches": [
+        "Cài đặt TP75",
+        "Gửi ảnh chất lượng gốc",
+        "Lọc thông báo Nhật ký và Video",
+        "Mở liên kết bằng trình duyệt ngoài",
+        "Tự động ghi âm cuộc gọi",
+        "Ẩn hộp Doanh nghiệp",
+        "Ẩn hộp Media",
+        "Ẩn quảng cáo Nhật ký",
+        "Ẩn quảng cáo Tin nhắn",
+        "Ẩn trạng thái đang soạn tin",
+        "Ẩn trạng thái đã xem",
+        "Ẩn đề xuất Zalo Video"
+      ],
+      "failedPatches": [],
+      "stepResults": [
+        {
+          "step": "PATCHING",
+          "success": true
+        },
+        {
+          "step": "REBUILDING",
+          "success": true
+        }
+      ]
+    },
+    "native_base_unchanged": true,
+    "native_superclass": "Lcom/zing/zalo/ui/settings/BaseSettingView;",
+    "native_super_lifecycle_retained": true,
+    "header_dialog_absent": true,
+    "host_handoff_uses_range_and_consecutive_calls": true,
+    "android_render_tested": false,
+    "input_variant_min_sdk": 24,
+    "all_with_clone": {
+      "success": true,
+      "packageName": "com.zing.zalo",
+      "packageVersion": "26.11.01",
+      "isMount": false,
+      "appliedPatches": [
+        "Cài đặt TP75",
+        "Gửi ảnh chất lượng gốc",
+        "Lọc thông báo Nhật ký và Video",
+        "Mở liên kết bằng trình duyệt ngoài",
+        "Nhân bản ứng dụng",
+        "Tự động ghi âm cuộc gọi",
+        "Ẩn hộp Doanh nghiệp",
+        "Ẩn hộp Media",
+        "Ẩn quảng cáo Nhật ký",
+        "Ẩn quảng cáo Tin nhắn",
+        "Ẩn trạng thái đang soạn tin",
+        "Ẩn trạng thái đã xem",
+        "Ẩn đề xuất Zalo Video"
+      ],
+      "failedPatches": [],
+      "stepResults": [
+        {
+          "step": "PATCHING",
+          "success": true
+        },
+        {
+          "step": "REBUILDING",
+          "success": true
+        }
+      ]
+    },
+    "clone_output_package": "com.zing.zalo.tp75",
+    "clone_native_layouts_in_output_package": true,
+    "pre_cleanup_bundle_sha256": "84d0f2d86f64c4f07da4fb13b2e15c63bf4eda0638cef58fc43b50f10dfa0f20",
+    "pre_cleanup_note": "Menu/default/clone reports above precede removal of an unused themeColor helper. Final release bundle revalidated below with all 13 patches."
+  },
+  "final_release_apk_integration": {
+    "bundle_sha256": "61d7f4921dffb82f39e51fa4c54b0b45be1b4c8c649fed53df1ef8a039100653",
+    "report": {
+      "success": true,
+      "packageName": "com.zing.zalo",
+      "packageVersion": "26.11.01",
+      "isMount": false,
+      "appliedPatches": [
+        "Cài đặt TP75",
+        "Gửi ảnh chất lượng gốc",
+        "Lọc thông báo Nhật ký và Video",
+        "Mở liên kết bằng trình duyệt ngoài",
+        "Nhân bản ứng dụng",
+        "Tự động ghi âm cuộc gọi",
+        "Ẩn hộp Doanh nghiệp",
+        "Ẩn hộp Media",
+        "Ẩn quảng cáo Nhật ký",
+        "Ẩn quảng cáo Tin nhắn",
+        "Ẩn trạng thái đang soạn tin",
+        "Ẩn trạng thái đã xem",
+        "Ẩn đề xuất Zalo Video"
+      ],
+      "failedPatches": [],
+      "stepResults": [
+        {
+          "step": "PATCHING",
+          "success": true
+        },
+        {
+          "step": "REBUILDING",
+          "success": true
+        }
+      ]
+    },
+    "native_base_unchanged": true,
+    "native_superclass": "Lcom/zing/zalo/ui/settings/BaseSettingView;",
+    "native_super_lifecycle_retained": true,
+    "unsigned_output_apk_sha256": "0dfcef0c839ded630703d0c4265c724cf83eba696fe03102b769d2b6ebea67c4"
+  }
+}
