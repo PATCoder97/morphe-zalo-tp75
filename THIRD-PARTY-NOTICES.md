@@ -68,6 +68,18 @@ local off-by-default preferences and Vietnamese labels. Only outgoing text-typin
 signals and the two list boxes are targeted. No upstream extension binary,
 logging helper or other features are included.
 
+Version 0.5.0 adapts Nezumi v1.8.1 `SendPhotoAsFilePatch.kt`
+(the native original-quality implementation, not attachment conversion),
+`OpenLinksExternallyPatch.kt`, `ExternalLinks.java`, `HideReadReceiptsPatch.kt`
+and `MarkAsRead.java` from the same pinned commit. TP75 adds off-by-default
+runtime gates to original-quality overrides and an extra external-links switch,
+while retaining Zalo's own link-opening choice. URI parsing and thread-local
+manual-seen bypass are implemented in TP75 helpers. The mark-read toolbar uses
+host widgets/resources and reflection, copies the message-list snapshot and
+only clears local unread state after a native send request returns normally.
+No upstream binary, logger, notification mark-read feature or full shared helper
+is included. License and upstream NOTICE remain applicable.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

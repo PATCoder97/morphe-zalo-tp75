@@ -1,3 +1,14 @@
+> **0.5.0** thêm ảnh gốc, mở link ngoài và ẩn đã xem/nút đánh dấu thủ công.
+> Các hook/extension từ Nezumi được sửa và ghi nguồn; không chép DEX/logger.
+> Hai predicate chất lượng native được thay kết quả khi công tắc ảnh gốc bật;
+> các call site khác dùng chung predicate cần được thử trên APK thật.
+> Mở link gọi bộ mở trình duyệt host; `java.net.URI` chỉ dùng parse, không kết nối.
+> Nút đánh dấu tham khảo snapshot/metadata ACK trong chat và yêu cầu native gửi seen.
+> Do đó không áp dụng tuyên bố “không đọc hội thoại” của các bản cũ cho helper mới.
+> Không log/lưu nội dung tin hay thêm dịch vụ trung gian. Bypass giới hạn thread.
+> Xem [hướng dẫn và giới hạn](photos-links-and-privacy.md),
+> [kết quả tĩnh](verification-0.5.0.json). Chưa chạy Android, chưa bắt lưu lượng hoặc quét antivirus.
+
 > **0.4.1** chỉ chỉnh trang cài đặt theo ảnh Tin nhắn Zalo của người dùng.
 > Không đổi hook, khóa preference hoặc mặc định tính năng. Build/JVM và quét tĩnh
 > [verification-0.4.1.json](verification-0.4.1.json) đã chạy; chưa kiểm UI trên Android.

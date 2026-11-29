@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-11-29
+
+- Thêm Gửi ảnh chất lượng gốc, Mở liên kết bằng trình duyệt ngoài và Ẩn trạng thái đã xem từ Nezumi v1.8.1; giữ Ẩn trạng thái đang soạn tin đã có.
+- Công tắc mới mặc định tắt. Ảnh gốc giữ bộ chọn native; link ngoài còn tuân lựa chọn mở link của Zalo.
+- Có nút Đánh dấu đã xem để gửi chủ động, tùy chọn ẩn nút, bypass theo thread và giữ delivery ACK.
+- Trang cài đặt giữ bố cục 0.4.1, bổ sung nhóm Ảnh và liên kết và mục riêng tư.
+- Thêm kiểm URI/domain, bypass/thread/lỗi và ma trận nhánh seen/callback/photo/external; chưa kiểm APK/Android.
+
 ## 0.4.1 — 2026-11-29
 
 - Chỉnh trang Cài đặt TP75 theo ảnh màn Tin nhắn Zalo do người dùng cung cấp: bỏ icon các tùy chọn, nhãn nhóm xanh, lề 16dp, vạch ngăn mảnh và khoảng ngăn nhóm 8dp.

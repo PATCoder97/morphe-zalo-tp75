@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T09:58:00",
-  "description": "TP75 0.4.1: trang cài đặt theo màn Tin nhắn Zalo, nhãn nhóm xanh, dòng không icon, công tắc native bên phải. Giữ 9 bản vá và các lựa chọn cũ. Chưa kiểm thử Android.",
-  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.4.1/tp75-patches-0.4.1.mpp",
+  "created_at": "2026-11-29T10:08:58",
+  "description": "TP75 0.5.0: thêm ảnh gốc, mở link trình duyệt ngoài và ẩn đã xem/đánh dấu chủ động từ Nezumi; giữ ẩn đang soạn tin. Công tắc mới mặc định tắt. Chưa kiểm thử Android.",
+  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.5.0/tp75-patches-0.5.0.mpp",
   "signature_download_url": "",
-  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.4.1",
-  "version": "0.4.1"
+  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.5.0",
+  "version": "0.5.0"
 }

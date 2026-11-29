@@ -100,6 +100,9 @@ public final class Tp75Settings {
     public static boolean hasBusinessBox() { return false; }
     public static boolean hasMediaBox() { return false; }
     public static boolean hasTypingPrivacy() { return false; }
+    public static boolean hasReadReceipts() { return false; }
+    public static boolean hasOriginalPhotos() { return false; }
+    public static boolean hasExternalLinks() { return false; }
 
     private static int dp(Context context, int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);

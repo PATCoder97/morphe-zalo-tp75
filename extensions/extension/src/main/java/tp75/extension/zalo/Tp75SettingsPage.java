@@ -115,14 +115,44 @@ public final class Tp75SettingsPage {
             note(content, context, vi ? "Chỉ ẩn hộp trên danh sách, không xóa nội dung. Tải lại Tin nhắn hoặc mở lại Zalo sau khi đổi."
                 : "Only hides the list boxes; content is not deleted. Refresh Messages or reopen Zalo after changing.", secondary);
         }
-        if (Tp75Settings.hasTypingPrivacy()) {
+        if (Tp75Settings.hasTypingPrivacy() || Tp75Settings.hasReadReceipts()) {
             group(content, context, vi ? "Riêng tư khi nhắn tin" : "Chat privacy", groupTitle, section);
-            content.addView(toggleRow(context, anchor, vi ? "Ẩn trạng thái đang soạn tin" : "Hide typing status",
-                NezumiOptions.enabled(context, NezumiOptions.TYPING), text,
-                (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.TYPING, checked)));
-            note(content, context, vi ? "Ẩn tín hiệu đang soạn gửi đi trong chat cá nhân và nhóm. Không ẩn trạng thái đã xem hoặc tín hiệu của người khác."
-                : "Suppresses your outgoing text-typing signal in direct and group chats. Read receipts and other people's typing signals are unchanged.", secondary);
+            if (Tp75Settings.hasTypingPrivacy()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn trạng thái đang soạn tin" : "Hide typing status",
+                    NezumiOptions.enabled(context, NezumiOptions.TYPING), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.TYPING, checked)));
+                note(content, context, vi ? "Ẩn tín hiệu đang soạn gửi đi trong chat cá nhân và nhóm."
+                    : "Suppresses your outgoing text-typing signal in direct and group chats.", secondary);
+            }
+            if (Tp75Settings.hasReadReceipts()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn trạng thái đã xem" : "Hide read receipts",
+                    NezumiOptions.enabled(context, NezumiOptions.READ_RECEIPTS), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.READ_RECEIPTS, checked)));
+                content.addView(toggleRow(context, anchor, vi ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button",
+                    NezumiOptions.isMarkAsReadButtonShown(context), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.MARK_READ_BUTTON, checked)));
+                note(content, context, vi ? "Giữ tín hiệu giao tin. Khi ẩn đã xem, nút trên thanh chat cho phép bạn gửi đã xem chủ động. Mở lại cuộc trò chuyện sau khi đổi hiển thị nút."
+                    : "Keeps delivery acknowledgements. While receipts are hidden, the chat toolbar button lets you send one manually. Reopen the conversation after changing button visibility.", secondary);
+            }
         }
+        if (Tp75Settings.hasOriginalPhotos() || Tp75Settings.hasExternalLinks()) {
+            group(content, context, vi ? "Ảnh và liên kết" : "Photos and links", groupTitle, section);
+            if (Tp75Settings.hasOriginalPhotos()) {
+                content.addView(toggleRow(context, anchor, vi ? "Gửi ảnh chất lượng gốc" : "Send photos in original quality",
+                    NezumiOptions.enabled(context, NezumiOptions.ORIGINAL_PHOTOS), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.ORIGINAL_PHOTOS, checked)));
+                note(content, context, vi ? "Mở tùy chọn ảnh gốc và chọn mặc định. Vẫn đổi được chất lượng khi gửi; mở lại cuộc trò chuyện nếu đang lưu lựa chọn cũ."
+                    : "Unlocks original quality and selects it by default. The normal picker remains available; reopen the chat if an old choice is cached.", secondary);
+            }
+            if (Tp75Settings.hasExternalLinks()) {
+                content.addView(toggleRow(context, anchor, vi ? "Mở liên kết bằng trình duyệt ngoài" : "Open links in external browser",
+                    NezumiOptions.enabled(context, NezumiOptions.EXTERNAL_LINKS), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.EXTERNAL_LINKS, checked)));
+                note(content, context, vi ? "Cần chọn thêm: Cài đặt Zalo → Quyền riêng tư → Chọn cách mở link → Mở bằng trình duyệt web. Link zalo.me/zaloapp.com vẫn mở trong Zalo."
+                    : "Also choose Zalo Settings → Privacy → Link opening method → Web browser. Links to zalo.me/zaloapp.com stay in Zalo.", secondary);
+            }
+        }
+
         if (Tp75Settings.hasCallRecording()) {
             group(content, context, vi ? "Cuộc gọi" : "Calls", groupTitle, section);
             content.addView(toggleRow(context, anchor,
@@ -141,11 +171,12 @@ public final class Tp75SettingsPage {
             content.addView(path);
         }
         if (!hasAds && !Tp75Settings.hasCallRecording() && !Tp75Settings.hasBusinessBox()
-                && !Tp75Settings.hasMediaBox() && !Tp75Settings.hasTypingPrivacy()) {
+                && !Tp75Settings.hasMediaBox() && !Tp75Settings.hasTypingPrivacy()
+                && !Tp75Settings.hasReadReceipts() && !Tp75Settings.hasOriginalPhotos() && !Tp75Settings.hasExternalLinks()) {
             note(content, context, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
         group(content, context, vi ? "Thông tin phiên bản" : "Version information", groupTitle, section);
-        note(content, context, "TP75 · 0.4.1", secondary);
+        note(content, context, "TP75 · 0.5.0", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);

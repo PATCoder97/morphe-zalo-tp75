@@ -1,6 +1,6 @@
-# Tiện ích Nezumi trong TP75 0.4.1
+# Tiện ích Nezumi trong TP75 0.5.0
 
-Ba tính năng tham khảo mã nguồn Nezumi v1.8.1 đã ghim trong thông báo bản quyền.
+Ba tính năng ban đầu tham khảo mã nguồn Nezumi v1.8.1 đã ghim trong thông báo bản quyền.
 Chỉ hỗ trợ Zalo 26.11.01 ARM64 / 261101901 / Android 10+. Chưa kiểm thử APK thật.
 
 | Bản vá/công tắc | Nhóm cài đặt | Tác dụng | Ban đầu |
@@ -12,6 +12,8 @@ Chỉ hỗ trợ Zalo 26.11.01 ARM64 / 261101901 / Android 10+. Chưa kiểm th�
 Ẩn hộp chỉ tác động bước dựng danh sách; không xóa tin nhắn hoặc media. Tính năng
 typing không chặn trạng thái đã xem, không đổi tín hiệu của người khác và giữ
 đường gửi tín hiệu kết thúc soạn tin. Không nhập nguyên bộ tính năng Nezumi.
+
+Bản 0.5.0 còn có [ảnh gốc, link ngoài và ẩn đã xem](photos-links-and-privacy.md).
 
 ## Cài và kiểm tra
 

@@ -88,6 +88,7 @@ private fun rejects(bytes: ByteArray) {
 }
 
 fun main(args: Array<String>) {
+    checkNewFeatures()
     checkTypingGuards()
     checkNotificationGuards()
     check(findSignerFailureOffset(fixture()) == 72)
@@ -101,7 +102,8 @@ fun main(args: Array<String>) {
     val patches = loadPatchesFromJar(setOf(file)).byPatchesFile.values.flatten()
     check(patches.map { it.name }.toSet() == setOf("Cài đặt TP75", "Tự động ghi âm cuộc gọi",
         "Ẩn quảng cáo Tin nhắn", "Ẩn quảng cáo Nhật ký", "Ẩn đề xuất Zalo Video", "Lọc thông báo Nhật ký và Video",
-        "Ẩn hộp Doanh nghiệp", "Ẩn hộp Media", "Ẩn trạng thái đang soạn tin"))
+        "Ẩn hộp Doanh nghiệp", "Ẩn hộp Media", "Ẩn trạng thái đang soạn tin", "Gửi ảnh chất lượng gốc",
+        "Mở liên kết bằng trình duyệt ngoài", "Ẩn trạng thái đã xem"))
     val patch = patches.single { it.name == "Cài đặt TP75" }
     val recording = patches.single { it.name == "Tự động ghi âm cuộc gọi" }
     check(recording.dependencies.single() === patch)
@@ -114,5 +116,5 @@ fun main(args: Array<String>) {
             check(bytes.copyOfRange(0, 4).contentEquals("dex\n".toByteArray()))
         }
     }
-    println("PASS native pattern rejection cases, nine visible TP75 patches, dependency, compatibility and DEX packaging")
+    println("PASS native pattern rejection cases, twelve visible TP75 patches, dependency, compatibility and DEX packaging")
 }

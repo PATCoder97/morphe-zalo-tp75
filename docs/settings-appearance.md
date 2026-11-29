@@ -1,4 +1,4 @@
-# Giao diện Cài đặt TP75 0.4.1
+# Giao diện Cài đặt TP75 0.5.0
 
 Mẫu chính: ảnh màn **Tin nhắn** Zalo nền tối người dùng gửi trong phiên làm việc
 29/11/2026. Tài liệu [Zalo Help về giao diện tối](https://help.zalo.me/huong-dan/chuyen-muc/quan-ly-tai-khoan-zalo/cac-setting/bat-giao-dien-toi-dark-mode-cua-zalo/)
@@ -17,7 +17,8 @@ không phải thông số chính thức của Zalo.
 | API native không có | Android Switch dự phòng, nhãn 16sp, thumb trắng, track xanh/xám |
 
 Dòng **Cài đặt TP75** ở màn Cài đặt chính vẫn có bánh răng native và mũi tên phải.
-Trang bên trong dùng bố cục không icon như màn Tin nhắn. Các tùy chọn và hành vi
+Trang bên trong dùng bố cục không icon như màn Tin nhắn. Bản 0.5.0 thêm nhóm
+Ảnh và liên kết, công tắc đã xem/hiển thị nút trong nhóm Riêng tư. Các tùy chọn và hành vi
 lưu tức thời không thay đổi; xem [hướng dẫn tính năng](ads-and-settings.md) và
 [tiện ích Nezumi](nezumi-features.md).
 

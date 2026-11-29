@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "patches": [
     {
       "name": "Cài đặt TP75",
@@ -236,6 +236,93 @@
     {
       "name": "Ẩn trạng thái đang soạn tin",
       "description": "Ẩn tín hiệu đang soạn gửi đi trong chat cá nhân và nhóm. Bật trong Cài đặt TP75; mặc định tắt.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.11.01",
+              "versionCodes": {
+                "ARM64_V8A": 261101901
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Gửi ảnh chất lượng gốc",
+      "description": "Mở tùy chọn ảnh gốc và chọn mặc định khi bật trong Cài đặt TP75; giữ bộ chọn chất lượng Zalo. Mặc định tắt.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.11.01",
+              "versionCodes": {
+                "ARM64_V8A": 261101901
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mở liên kết bằng trình duyệt ngoài",
+      "description": "Mở link web ngoài khi bật trong TP75 và chọn Mở bằng trình duyệt web ở Quyền riêng tư Zalo. Link Zalo giữ trong ứng dụng.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.11.01",
+              "versionCodes": {
+                "ARM64_V8A": 261101901
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Ẩn trạng thái đã xem",
+      "description": "Ẩn tín hiệu đã xem gửi đi, giữ xác nhận giao tin; có nút Đánh dấu đã xem để gửi chủ động. Bật trong Cài đặt TP75; mặc định tắt.",
       "default": true,
       "category": null,
       "compatiblePackages": [

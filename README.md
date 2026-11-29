@@ -1,6 +1,6 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.4.1** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.5.0** có:
 
 - **Cài đặt TP75**: dòng cài đặt native, icon bánh răng Zalo; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
   icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
@@ -15,7 +15,11 @@ Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.4.
   [Mẫu bố cục và giới hạn xác minh](docs/settings-appearance.md).
 - **Tiện ích từ Nezumi**: ẩn hộp Doanh nghiệp, ẩn hộp Media và ẩn trạng thái đang
   soạn tin của mình; ba công tắc riêng, mặc định **tắt**. [Chi tiết và nghiệm thu](docs/nezumi-features.md).
-- Tên/mô tả chín bản vá trong Morphe dùng tiếng Việt. Trang trong Zalo theo ngôn ngữ
+- **Ảnh và liên kết**: gửi ảnh gốc với bộ chọn native; mở link bằng trình duyệt ngoài
+  khi đồng thời chọn chế độ web trong Quyền riêng tư Zalo. Công tắc mới mặc định tắt.
+- **Ẩn trạng thái đã xem**: giữ delivery ACK, có nút Đánh dấu đã xem để gửi chủ động.
+  [Hướng dẫn bốn mục ảnh/link/soạn tin/đã xem](docs/photos-links-and-privacy.md).
+- Tên/mô tả 12 bản vá trong Morphe dùng tiếng Việt. Trang trong Zalo theo ngôn ngữ
   ứng dụng: Việt/Anh; nhãn menu tiếng Việt là **Cài đặt TP75**.
 - **Tự động ghi âm cuộc gọi**: ghi cuộc gọi 1–1 sau khi kết nối nếu đã bật công tắc
   trong Cài đặt TP75. Mặc định **tắt**, lưu lựa chọn cục bộ qua lần mở ứng dụng.
@@ -51,9 +55,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.4.1/tp75-patches-0.4.1.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.4.1/tp75-patches-0.4.1.mpp.sha256)
-· [Release v0.4.1](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.4.1)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.5.0/tp75-patches-0.5.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.5.0/tp75-patches-0.5.0.mpp.sha256)
+· [Release v0.5.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.5.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -61,14 +65,14 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.4.1 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.5.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
 
 1. Chuẩn bị APK/APKM Zalo gốc đúng phiên bản/kiến trúc, dữ liệu thử đã sao lưu.
 2. Thêm nguồn hoặc nhập `.mpp`, chọn bốn patch quảng cáo và **Tự động ghi âm cuộc gọi**
-   nếu cần ghi âm, chọn thêm ba tiện ích Nezumi nếu cần (tự kéo theo **Cài đặt TP75**),
+   nếu cần ghi âm, chọn thêm tiện ích Nezumi nếu cần (tự kéo theo **Cài đặt TP75**),
    patch APK/APKM gốc. Các công tắc tiện ích mới ban đầu tắt.
    Trang TP75 chỉ hiện công tắc cho các patch đã chọn.
 3. Cài bản thử; vào Cá nhân → Cài đặt → Cài đặt TP75, vào trang riêng có nút quay lại. Bật **Tự động ghi âm cuộc gọi 1–1**.
@@ -107,9 +111,10 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.4.1.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.5.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
-kiểm đúng chín patch hiển thị/dependency và hai phần DEX. Có kiểm tra policy giữ
+kiểm đúng 12 patch hiển thị/dependency và hai phần DEX. Kiểm URI/domain, bypass thủ công
+qua thread/lỗi; fixture chạy nhánh seen/delivery/callback và ảnh gốc bật/tắt. Có kiểm tra policy giữ
 bài thường/đối tượng lạ, gate thông báo chỉ Story/Video và bảo toàn branch/channel
 khi tắt công tắc. Có kiểm tra JVM cho bảng màu icon trên nền sáng/tối,
 trạng thái tắt/chờ kết nối/kết thúc/callback trễ và WAV PCM16 hợp lệ/bị lỗi. Nó không thay thế
@@ -128,7 +133,9 @@ Fingerprint/hook và thuật toán signer native lấy từ Nezumi v1.8.1; phiê
 tham khảo thêm lifecycle/logo từ Zensetting zen.19 và phần lưu AAC/WAV của Nezumi.
 Không chép nguyên extension/bundle của bốn nguồn tham khảo. Patch ẩn thay một word
 ARM64 4 byte để bỏ qua một kiểm tra signer; chỉ áp dụng khi nhận diện đúng mẫu.
-Không thêm quyền, gọi mạng, đọc hội thoại, logger hoặc tính năng Drive vào extension TP75.
+Không thêm quyền, SDK mạng, logger hoặc tính năng Drive vào extension TP75.
+Nút đánh dấu đã xem tham khảo metadata ACK/snapshot chat và gọi cơ chế native Zalo;
+mở link dùng bộ mở trình duyệt của Zalo. Không lưu/log nội dung tin hoặc tự upload qua dịch vụ khác.
 Ghi âm dùng recorder native của cuộc gọi Zalo, tệp tạm trong cache và MediaStore
 để xuất file; không tự mở micro riêng. Kiểm tra này không bảo đảm luôn ghi đủ hai chiều.
 
