@@ -1,3 +1,10 @@
+> **0.4.0** thêm ba hook tham khảo Nezumi v1.8.1: ẩn hộp Doanh nghiệp/Media
+> và chặn tín hiệu đang soạn tin gửi đi khi công tắc bật (mặc định tắt).
+> Không chép DEX upstream. Các tùy chọn dùng preference cục bộ; không thêm quyền,
+> SDK hay API mạng. Có fixture kiểm tra gate typing và kiểm DEX trong
+> [verification-0.4.0.json](verification-0.4.0.json). Đây là rà soát tĩnh,
+> chưa phải kết quả kiểm thử APK/Android hoặc bảo đảm không có malware.
+
 > **0.3.0:** thêm hook quảng cáo và hai nhánh thông báo Story/Video có công tắc
 > runtime, theo mã nguồn Nezumi/Zeldris đã ghi nhận. Không thêm mạng, quyền hay logger.
 > Chỉ quét/tĩnh và test fixture; chưa audit/chạy APK Zalo đã áp dụng các hook mới.

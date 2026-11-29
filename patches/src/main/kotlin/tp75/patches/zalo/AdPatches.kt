@@ -43,7 +43,8 @@ private object VideoSectionBind : Fingerprint(
 
 @Suppress("unused")
 val hideSuggestedVideosPatch = bytecodePatch(
-    name = "Hide suggested Zalo Video", description = "Hide suggested-video feed sections when enabled in TP75 Settings; keep normal video posts.",
+    name = "Ẩn đề xuất Zalo Video",
+    description = "Ẩn nhóm video đề xuất khi bật trong Cài đặt TP75; giữ bài video thông thường.",
     default = true,
 ) {
     compatibleWith(adCompatibility)
@@ -107,7 +108,8 @@ internal fun injectPromoGate(method: MutableMethod, index: Int) {
 
 @Suppress("unused")
 val filterPromoNotificationsPatch = bytecodePatch(
-    name = "Filter promo notifications", description = "Optionally filter Story/Timeline and Zalo Video notification channels; preserve message and call channels.",
+    name = "Lọc thông báo Nhật ký và Video",
+    description = "Lọc kênh thông báo Nhật ký/Story và Zalo Video; giữ kênh tin nhắn và cuộc gọi.",
     default = true,
 ) {
     compatibleWith(adCompatibility)

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T09:46:16",
-  "description": "TP75 0.3.0: bốn công tắc quảng cáo Tin nhắn/Nhật ký, đề xuất Video, thông báo quảng bá. Trang cài đặt theo nhóm, control/theme Zalo. Bản thử chưa kiểm thử Android.",
-  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.3.0/tp75-patches-0.3.0.mpp",
+  "created_at": "2026-11-29T09:53:04",
+  "description": "TP75 0.4.0: menu tiếng Việt; thêm ẩn hộp Doanh nghiệp, hộp Media và trạng thái đang soạn tin từ Nezumi, có công tắc mặc định tắt. Bản thử chưa kiểm thử Android.",
+  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.4.0/tp75-patches-0.4.0.mpp",
   "signature_download_url": "",
-  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.3.0",
-  "version": "0.3.0"
+  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.4.0",
+  "version": "0.4.0"
 }

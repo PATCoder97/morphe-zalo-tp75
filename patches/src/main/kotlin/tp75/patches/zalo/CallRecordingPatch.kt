@@ -64,8 +64,8 @@ private object CallServiceDestroyFingerprint : Fingerprint(
 
 @Suppress("unused")
 val callRecordingPatch = bytecodePatch(
-    name = "Automatic call recording",
-    description = "Automatically record 1-to-1 calls when enabled in TP75 Settings; red Zalo logo and REC timer. Off until enabled.",
+    name = "Tự động ghi âm cuộc gọi",
+    description = "Tự ghi cuộc gọi 1–1 khi bật trong Cài đặt TP75; logo đỏ và bộ đếm REC. Mặc định tắt.",
     default = true,
 ) {
     compatibleWith(Compatibility(

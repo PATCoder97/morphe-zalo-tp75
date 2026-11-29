@@ -58,7 +58,7 @@ public final class Tp75SettingsPage {
         back.setContentDescription(vi ? "Quay lại" : "Back");
         back.setOnClickListener(view -> page.dismiss());
         bar.addView(back, new LinearLayout.LayoutParams(dp(context, 56), -1));
-        TextView title = label(context, "TP75 Settings", Color.WHITE, 20);
+        TextView title = label(context, Tp75Settings.title(context), Color.WHITE, 20);
         title.setGravity(Gravity.CENTER_VERTICAL);
         bar.addView(title, new LinearLayout.LayoutParams(0, -1, 1));
         screen.addView(bar, new LinearLayout.LayoutParams(-1, dp(context, 56)));
@@ -89,13 +89,36 @@ public final class Tp75SettingsPage {
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.VIDEOS, checked)));
             }
             if (Tp75Settings.hasPromoNotifications()) {
-                content.addView(toggleRow(context, anchor, vi ? "Lọc thông báo quảng bá" : "Filter promotional notifications",
+                content.addView(toggleRow(context, anchor, vi ? "Lọc thông báo Nhật ký và Video" : "Filter Timeline and Video notifications",
                     "zds_ic_notif_line_24", AdHooks.enabled(context, AdHooks.NOTIFICATIONS), text,
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.NOTIFICATIONS, checked)));
             }
             note(content, context, vi
                 ? "Tải lại Tin nhắn/Nhật ký hoặc mở lại Zalo để cập nhật nội dung. Lọc thông báo chỉ áp dụng cho thông báo Nhật ký, Story và Zalo Video mới."
                 : "Refresh Messages/Feed or reopen Zalo to update content. Notification filtering applies to new Timeline, Story and Zalo Video notifications.", secondary);
+        }
+        if (Tp75Settings.hasBusinessBox() || Tp75Settings.hasMediaBox()) {
+            group(content, context, vi ? "Giao diện Tin nhắn" : "Messages appearance", secondary, section);
+            if (Tp75Settings.hasBusinessBox()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn hộp Doanh nghiệp" : "Hide Business Box",
+                    "zds_ic_business_suite_line_24", NezumiOptions.enabled(context, NezumiOptions.BUSINESS), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.BUSINESS, checked)));
+            }
+            if (Tp75Settings.hasMediaBox()) {
+                content.addView(toggleRow(context, anchor, vi ? "Ẩn hộp Media" : "Hide Media Box",
+                    "zds_ic_photo_line_24", NezumiOptions.enabled(context, NezumiOptions.MEDIA), text,
+                    (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.MEDIA, checked)));
+            }
+            note(content, context, vi ? "Chỉ ẩn hộp trên danh sách, không xóa nội dung. Tải lại Tin nhắn hoặc mở lại Zalo sau khi đổi."
+                : "Only hides the list boxes; content is not deleted. Refresh Messages or reopen Zalo after changing.", secondary);
+        }
+        if (Tp75Settings.hasTypingPrivacy()) {
+            group(content, context, vi ? "Riêng tư khi nhắn tin" : "Chat privacy", secondary, section);
+            content.addView(toggleRow(context, anchor, vi ? "Ẩn trạng thái đang soạn tin" : "Hide typing status",
+                "zds_ic_hide_line_24", NezumiOptions.enabled(context, NezumiOptions.TYPING), text,
+                (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.TYPING, checked)));
+            note(content, context, vi ? "Ẩn tín hiệu đang soạn gửi đi trong chat cá nhân và nhóm. Không ẩn trạng thái đã xem hoặc tín hiệu của người khác."
+                : "Suppresses your outgoing text-typing signal in direct and group chats. Read receipts and other people's typing signals are unchanged.", secondary);
         }
         if (Tp75Settings.hasCallRecording()) {
             group(content, context, vi ? "Cuộc gọi" : "Calls", secondary, section);
@@ -114,11 +137,12 @@ public final class Tp75SettingsPage {
             path.setPadding(dp(context, 20), 0, dp(context, 20), dp(context, 20));
             content.addView(path);
         }
-        if (!hasAds && !Tp75Settings.hasCallRecording()) {
+        if (!hasAds && !Tp75Settings.hasCallRecording() && !Tp75Settings.hasBusinessBox()
+                && !Tp75Settings.hasMediaBox() && !Tp75Settings.hasTypingPrivacy()) {
             note(content, context, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
-        group(content, context, vi ? "Thông tin" : "About", secondary, section);
-        note(content, context, "TP75 · 0.3.0", secondary);
+        group(content, context, vi ? "Thông tin phiên bản" : "Version information", secondary, section);
+        note(content, context, "TP75 · 0.4.0", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);

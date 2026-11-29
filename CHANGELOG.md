@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-11-29
+
+- Việt hóa tên và mô tả chín bản vá trong Morphe; trang Cài đặt TP75 theo ngôn ngữ Zalo.
+- Thêm ẩn hộp Doanh nghiệp, ẩn hộp Media và ẩn trạng thái đang soạn tin từ Nezumi v1.8.1.
+- Ba công tắc mới mặc định tắt, chỉ hiện nếu chọn patch tương ứng; thêm nhóm Giao diện Tin nhắn/Riêng tư.
+- Thêm fixture kiểm tra nhánh typing khi tắt hoặc gửi trạng thái kết thúc; chưa kiểm thử APK/Android.
+
 ## 0.3.0 — 2026-11-29
 
 - Thêm bốn patch quảng cáo với công tắc runtime riêng: Tin nhắn, Nhật ký, đề xuất Video, thông báo Story/Video.

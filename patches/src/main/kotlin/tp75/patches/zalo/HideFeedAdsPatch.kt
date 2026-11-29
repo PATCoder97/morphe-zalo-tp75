@@ -27,8 +27,8 @@ private data class FeedListMatch(
 
 @Suppress("unused")
 val hideFeedAdsPatch = bytecodePatch(
-    name = "Hide feed ads",
-    description = "Hide sponsored feed items when enabled in TP75 Settings.",
+    name = "Ẩn quảng cáo Nhật ký",
+    description = "Ẩn mục tài trợ trên Nhật ký khi bật trong Cài đặt TP75.",
     default = true,
 ) {
     compatibleWith(Compatibility(

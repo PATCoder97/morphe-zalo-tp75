@@ -22,8 +22,8 @@ private data class MessageAdsMatch(
 
 @Suppress("unused")
 val hideMessageAdsPatch = bytecodePatch(
-    name = "Hide ads in Messages",
-    description = "Hide Z Instant ad cards in Messages when enabled in TP75 Settings.",
+    name = "Ẩn quảng cáo Tin nhắn",
+    description = "Ẩn thẻ quảng cáo Z Instant trong Tin nhắn khi bật trong Cài đặt TP75.",
     default = true,
 ) {
     compatibleWith(Compatibility(

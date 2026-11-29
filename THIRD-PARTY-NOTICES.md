@@ -61,6 +61,13 @@ The settings groups/native rows are based on the previously attributed Nezumi
 page and Zeldris toggle APIs; TP75 owns the labels, conditional feature list and
 persistent switches. No ad SDK, logger, telemetry suppression or OA hiding is included.
 
+Version 0.4.0 adapts Nezumi v1.8.1 `HideBusinessBoxPatch.kt`,
+`HideMediaBoxPatch.kt` and `HideTextTypingPatch.kt` from the same pinned commit.
+TP75 replaces upstream settings/registry hooks with its own availability stubs,
+local off-by-default preferences and Vietnamese labels. Only outgoing text-typing
+signals and the two list boxes are targeted. No upstream extension binary,
+logging helper or other features are included.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

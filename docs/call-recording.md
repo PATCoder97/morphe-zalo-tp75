@@ -1,14 +1,14 @@
-# Ghi âm tự động TP75 0.3.0
+# Ghi âm tự động TP75 0.4.0
 
 ## Bật và sử dụng
 
 Điều kiện: Zalo gốc 26.11.01 ARM64, versionCode 261101901, Android 10+; đã áp dụng
-**Automatic call recording** trong Morphe. Patch này kéo theo TP75 Settings và
-phần tương thích signer. Nếu chỉ chọn TP75 Settings thì không hiện công tắc.
+**Tự động ghi âm cuộc gọi** trong Morphe. Patch này kéo theo Cài đặt TP75 và
+phần tương thích signer. Nếu chỉ chọn Cài đặt TP75 thì không hiện công tắc.
 
 1. Trong Morphe tải lại nguồn TP75 và patch **APK/APKM Zalo gốc**, không patch đè
    APK đã sửa bằng nguồn khác. Kiểm tra sao lưu trước bước cài đặt nếu cần gỡ app.
-2. Vào Cá nhân → Cài đặt → TP75 Settings. Bật **Tự động ghi âm cuộc gọi 1–1**.
+2. Vào Cá nhân → Cài đặt → Cài đặt TP75. Bật **Tự động ghi âm cuộc gọi 1–1**.
    Trang mở toàn màn hình; nút quay lại trên thanh tiêu đề hoặc Back của Android
    đưa về Cài đặt Zalo và giữ trạng thái vừa chọn. Mặc định công tắc tắt.
 3. Thử gọi một tài khoản thử. Khi đang đổ chuông chưa bắt đầu ghi. Khi kết nối,
@@ -49,7 +49,7 @@ payload được giữ dưới dạng WAV. Nếu cả hai cách lưu lỗi, gi�
 
 | Tình huống | Kết quả cần kiểm |
 | --- | --- |
-| Chỉ chọn TP75 Settings | Có dòng TP75, không có công tắc ghi âm |
+| Chỉ chọn Cài đặt TP75 | Có dòng TP75, không có công tắc ghi âm |
 | Chọn ghi âm, chưa bật công tắc | Cuộc gọi không có REC, không tạo file |
 | Gọi đi và nhận cuộc gọi đã kết nối | Logo đỏ, REC tăng, kết thúc có file nghe được hai chiều |
 | Đổ chuông rồi hủy / cuộc gọi nhỡ | Không ghi/không tạo file audio |

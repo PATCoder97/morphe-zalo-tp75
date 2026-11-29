@@ -14,7 +14,10 @@ import android.widget.ImageView;
 /** TP75 settings entry, native icon appearance and optional automatic recording switch. */
 public final class Tp75Settings {
     private static final String ENTRY_TAG = "tp75-settings-entry";
-    private static final String TITLE = "TP75 Settings";
+    public static String title(Context context) {
+        return "vi".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage())
+            ? "Cài đặt TP75" : "TP75 Settings";
+    }
 
     private Tp75Settings() { }
 
@@ -31,7 +34,7 @@ public final class Tp75Settings {
             if (iconId == 0) return;
             Class<?> rowClass = anchor.getClass();
             View row = (View) rowClass.getConstructor(Context.class).newInstance(context);
-            rowClass.getMethod("setTitle", CharSequence.class).invoke(row, TITLE);
+            rowClass.getMethod("setTitle", CharSequence.class).invoke(row, title(context));
             rowClass.getMethod("setShowChevronRight", boolean.class).invoke(row, true);
 
             ImageView icon = new ImageView(context);
@@ -44,7 +47,7 @@ public final class Tp75Settings {
 
             row.setId(View.NO_ID);
             row.setTag(ENTRY_TAG);
-            row.setContentDescription(TITLE);
+            row.setContentDescription(title(context));
             row.setFocusable(true);
             row.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -94,6 +97,9 @@ public final class Tp75Settings {
     public static boolean hasFeedAds() { return false; }
     public static boolean hasSuggestedVideos() { return false; }
     public static boolean hasPromoNotifications() { return false; }
+    public static boolean hasBusinessBox() { return false; }
+    public static boolean hasMediaBox() { return false; }
+    public static boolean hasTypingPrivacy() { return false; }
 
     private static int dp(Context context, int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);

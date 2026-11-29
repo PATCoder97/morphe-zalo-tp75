@@ -1,18 +1,18 @@
-# Quảng cáo và giao diện TP75 0.3.0
+# Quảng cáo và giao diện TP75 0.4.0
 
 ## Cài đặt và phạm vi
 
 Nhắm Zalo 26.11.01 ARM64 / versionCode 261101901 / Android 10+. Trong Morphe tải
 lại nguồn TP75, chọn các patch dưới đây và patch **APK/APKM Zalo gốc**. Không trộn
 với patch trùng mục đích của nguồn khác trong cùng lượt thử. Patch quảng cáo kéo
-theo TP75 Settings và tương thích signer, không yêu cầu chọn ghi âm.
+theo Cài đặt TP75 và tương thích signer, không yêu cầu chọn ghi âm.
 
-| Patch trong Morphe | Công tắc trong TP75 Settings | Mặc định |
+| Patch trong Morphe | Công tắc trong Cài đặt TP75 | Mặc định |
 | --- | --- | --- |
-| Hide ads in Messages | Ẩn quảng cáo Tin nhắn | Bật |
-| Hide feed ads | Ẩn quảng cáo Nhật ký | Bật |
-| Hide suggested Zalo Video | Ẩn đề xuất Zalo Video | Bật |
-| Filter promo notifications | Lọc thông báo quảng bá | Bật |
+| Ẩn quảng cáo Tin nhắn | Ẩn quảng cáo Tin nhắn | Bật |
+| Ẩn quảng cáo Nhật ký | Ẩn quảng cáo Nhật ký | Bật |
+| Ẩn đề xuất Zalo Video | Ẩn đề xuất Zalo Video | Bật |
+| Lọc thông báo Nhật ký và Video | Lọc thông báo Nhật ký và Video | Bật |
 
 Chỉ các tính năng đã đưa vào APK mới xuất hiện. Ví dụ chỉ chọn ghi âm thì không
 hiện nhóm quảng cáo; chỉ chọn quảng cáo thì không hiện nhóm cuộc gọi. Các công tắc
@@ -21,7 +21,7 @@ liệu/gỡ app có thể làm mất lựa chọn. Ghi âm vẫn mặc định t
 
 ## Thao tác
 
-1. Mở Cá nhân → Cài đặt → TP75 Settings. Trang toàn cửa sổ có nút quay lại;
+1. Mở Cá nhân → Cài đặt → Cài đặt TP75. Trang toàn cửa sổ có nút quay lại;
    bố trí nhóm Quảng cáo và đề xuất / Cuộc gọi / Thông tin theo cách Nezumi.
 2. Bật/tắt từng mục. Công tắc, dòng và font ưu tiên control native của Zalo;
    màu nền/nhóm theo theme có fallback sáng/tối. Nút Back và nút quay lại giữ
@@ -65,6 +65,6 @@ liệu/gỡ app có thể làm mất lựa chọn. Ghi âm vẫn mặc định t
 | Quay lại/mở lại, khởi động lại Zalo | Lựa chọn còn giữ, ghi âm và REC của bản trước không thay đổi |
 
 Đã có kiểm tra JVM cho policy danh sách/holder, từ chối nhánh thông báo không hợp lệ,
-chèn gate giữ branch và gán channel khi tắt, nạp sáu patch và dependency. Compile
+chèn gate giữ branch và gán channel khi tắt, nạp chín patch và dependency. Compile
 và test fixture không chứng minh các fingerprint khớp APK thật hoặc UI đã đúng.
 Chưa có thiết bị/APK Zalo để chạy bài nghiệm thu này.

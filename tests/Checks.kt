@@ -16,6 +16,28 @@ import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 
+private fun checkTypingGuards() {
+    fun fixture(registers: Int = 8) = MutableMethod(ImmutableMethod("Ltest;", "typing", emptyList(), "V",
+        AccessFlags.PUBLIC.value, emptySet(), emptySet(),
+        ImmutableMethodImplementation(registers, listOf(ImmutableInstruction10x(Opcode.RETURN_VOID)), emptyList(), emptyList())))
+    check(runCatching { suppressTextTyping(fixture(7), "v1") }.isFailure)
+    for (statusRegister in listOf("v1", "v2")) {
+        val method = fixture()
+        suppressTextTyping(method, statusRegister)
+        val code = method.implementation!!.instructions.toList()
+        val original = code.lastIndex
+        check(code[0].opcode == Opcode.IF_NEZ)
+        check((code[0] as BuilderOffsetInstruction).target.location.index == original)
+        check((code[3] as ReferenceInstruction).reference.toString() ==
+            "Ltp75/extension/zalo/NezumiOptions;->isTypingHidden(Landroid/content/Context;)Z")
+        check(code[5].opcode == Opcode.IF_EQZ)
+        check((code[5] as BuilderOffsetInstruction).target.location.index == original)
+        check(code[6].opcode == Opcode.RETURN_VOID && original == 7)
+
+    }
+    println("PASS typing gate: non-start signals and disabled toggle preserve original; rejects short register frame")
+}
+
 private fun checkNotificationGuards() {
     fun arm(name: String) = listOf(
         ImmutableInstruction21c(Opcode.SGET_OBJECT, 7, ImmutableFieldReference("Lpbu;", name, "Lpbu;")),
@@ -66,6 +88,7 @@ private fun rejects(bytes: ByteArray) {
 }
 
 fun main(args: Array<String>) {
+    checkTypingGuards()
     checkNotificationGuards()
     check(findSignerFailureOffset(fixture()) == 72)
     rejects(ByteArray(16))
@@ -76,10 +99,11 @@ fun main(args: Array<String>) {
 
     val file = File(args.single())
     val patches = loadPatchesFromJar(setOf(file)).byPatchesFile.values.flatten()
-    check(patches.map { it.name }.toSet() == setOf("TP75 Settings", "Automatic call recording",
-        "Hide ads in Messages", "Hide feed ads", "Hide suggested Zalo Video", "Filter promo notifications"))
-    val patch = patches.single { it.name == "TP75 Settings" }
-    val recording = patches.single { it.name == "Automatic call recording" }
+    check(patches.map { it.name }.toSet() == setOf("Cài đặt TP75", "Tự động ghi âm cuộc gọi",
+        "Ẩn quảng cáo Tin nhắn", "Ẩn quảng cáo Nhật ký", "Ẩn đề xuất Zalo Video", "Lọc thông báo Nhật ký và Video",
+        "Ẩn hộp Doanh nghiệp", "Ẩn hộp Media", "Ẩn trạng thái đang soạn tin"))
+    val patch = patches.single { it.name == "Cài đặt TP75" }
+    val recording = patches.single { it.name == "Tự động ghi âm cuộc gọi" }
     check(recording.dependencies.single() === patch)
     check(patches.filter { it !== patch }.all { it.dependencies.single() === patch })
     check(patch.dependencies.size == 1 && patch.dependencies.single().name == null)
@@ -90,5 +114,5 @@ fun main(args: Array<String>) {
             check(bytes.copyOfRange(0, 4).contentEquals("dex\n".toByteArray()))
         }
     }
-    println("PASS native pattern rejection cases, six visible TP75 patches, dependency, compatibility and DEX packaging")
+    println("PASS native pattern rejection cases, nine visible TP75 patches, dependency, compatibility and DEX packaging")
 }

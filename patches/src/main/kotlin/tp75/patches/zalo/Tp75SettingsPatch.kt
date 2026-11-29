@@ -38,8 +38,8 @@ private object SettingsFingerprint : Fingerprint(
 
 @Suppress("unused")
 val tp75SettingsPatch = bytecodePatch(
-    name = "TP75 Settings",
-    description = "Add TP75 Settings using Zalo's native row and icon appearance. Zalo 26.11.01 ARM64 only.",
+    name = "Cài đặt TP75",
+    description = "Thêm dòng Cài đặt TP75 với giao diện và icon native Zalo. Chỉ hỗ trợ Zalo 26.11.01 ARM64.",
     default = true,
 ) {
     compatibleWith(Compatibility(
