@@ -1,0 +1,300 @@
+{
+  "app_version": "26.11.20",
+  "entry_point": "bootstrap.js",
+  "exe_sha256": "1fd078fdae59075ad724d4a1370d1c145f77e231ccab14c3bf5b78db6b6a8cfa",
+  "asar_sha256": "b4a0ed52e24ed3789c876f7aa9f95698e0f7d9f3ffa63a26ca572bf05c04724d",
+  "asar_bytes": 161764224,
+  "asar_header_json_sha256": "da8db36bbdc9a12cb94ca02f14a353c2abfbb9835184195a7c0c74b5c2fcdcf1",
+  "asar_header_hash_found_in_exe": true,
+  "electron_versions_in_binary": [
+    "Electron/43.8.7"
+  ],
+  "fuses": {
+    "RunAsNode": false,
+    "EnableCookieEncryption": true,
+    "EnableNodeOptionsEnvironmentVariable": false,
+    "EnableNodeCliInspectArguments": false,
+    "EnableEmbeddedAsarIntegrityValidation": true,
+    "OnlyLoadAppFromAsar": true,
+    "LoadBrowserProcessSpecificV8Snapshot": false,
+    "GrantFileProtocolExtraPrivileges": true,
+    "WasmTrapHandlers": true
+  },
+  "asar_entries": 13147,
+  "unpacked_entries": 43,
+  "integrity": {
+    "verified": 13147,
+    "without_hash": 0,
+    "links_skipped": 0,
+    "failures": []
+  },
+  "markers": {
+    "settings_menu": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 1,
+        "first_byte_offset": 8770101
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 1,
+        "first_byte_offset": 7245344
+      },
+      {
+        "file": "pc-dist/lazy/lang-en.b096d2408710f2895e43.js",
+        "count": 1,
+        "first_byte_offset": 305298
+      },
+      {
+        "file": "pc-dist/lazy/lang-vi.14cd4b8523c5543b924c.js",
+        "count": 1,
+        "first_byte_offset": 453246
+      }
+    ],
+    "settings_container": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 1,
+        "first_byte_offset": 8772705
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 1,
+        "first_byte_offset": 7247948
+      }
+    ],
+    "settings_privacy": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 2,
+        "first_byte_offset": 8770292
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 2,
+        "first_byte_offset": 7245535
+      },
+      {
+        "file": "pc-dist/lazy/lang-en.b096d2408710f2895e43.js",
+        "count": 2,
+        "first_byte_offset": 306038
+      },
+      {
+        "file": "pc-dist/lazy/lang-vi.14cd4b8523c5543b924c.js",
+        "count": 2,
+        "first_byte_offset": 454356
+      }
+    ],
+    "seen_direct": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 16,
+        "first_byte_offset": 1592782
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 16,
+        "first_byte_offset": 1413553
+      },
+      {
+        "file": "pc-dist/lazy/main-startup.2362b2bb4495a29d3550.js",
+        "count": 5,
+        "first_byte_offset": 559625
+      }
+    ],
+    "seen_group": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 10,
+        "first_byte_offset": 1592906
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 10,
+        "first_byte_offset": 1413677
+      }
+    ],
+    "delivery": [
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 25,
+        "first_byte_offset": 6438382
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 25,
+        "first_byte_offset": 5441617
+      }
+    ],
+    "typing": [
+      {
+        "file": "main-dist/preload-sqlite.js",
+        "count": 4,
+        "first_byte_offset": 1154469
+      },
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 76,
+        "first_byte_offset": 350553
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 73,
+        "first_byte_offset": 344950
+      },
+      {
+        "file": "pc-dist/lazy/lang-en.b096d2408710f2895e43.js",
+        "count": 9,
+        "first_byte_offset": 14622
+      },
+      {
+        "file": "pc-dist/lazy/main-startup.2362b2bb4495a29d3550.js",
+        "count": 22,
+        "first_byte_offset": 11168
+      },
+      {
+        "file": "pc-dist/lazy/vendors-login-main-startup-shared-worker.ba2f9f192d325eadbd6e.js",
+        "count": 3,
+        "first_byte_offset": 1368354
+      }
+    ],
+    "external_links": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 5,
+        "first_byte_offset": 1675544
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 5,
+        "first_byte_offset": 1329563
+      },
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 2,
+        "first_byte_offset": 1891731
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 2,
+        "first_byte_offset": 1628001
+      }
+    ],
+    "native_call_process": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 2,
+        "first_byte_offset": 494744
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 2,
+        "first_byte_offset": 472861
+      }
+    ],
+    "binary_update_api": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 2,
+        "first_byte_offset": 1626746
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 2,
+        "first_byte_offset": 1282870
+      },
+      {
+        "file": "pc-dist/compact-app-pc.19cfe19c41de664bf4f9.js",
+        "count": 2,
+        "first_byte_offset": 3067389
+      },
+      {
+        "file": "pc-dist/lazy/default-login-main-startup-shared-worker.f27d4457776472de5051.js",
+        "count": 2,
+        "first_byte_offset": 2829362
+      }
+    ],
+    "resource_update": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 1,
+        "first_byte_offset": 3899603
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 1,
+        "first_byte_offset": 2918105
+      }
+    ],
+    "resource_update_checksum": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 2,
+        "first_byte_offset": 3899989
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 2,
+        "first_byte_offset": 2918491
+      }
+    ],
+    "resource_update_metadata": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 1,
+        "first_byte_offset": 3900895
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 1,
+        "first_byte_offset": 2919397
+      }
+    ],
+    "attestation": [
+      {
+        "file": "main-dist/compact-app.js",
+        "count": 1,
+        "first_byte_offset": 1746014
+      },
+      {
+        "file": "main-dist/main.js",
+        "count": 1,
+        "first_byte_offset": 1400033
+      },
+      {
+        "file": "main-dist/preload-noti.js",
+        "count": 1,
+        "first_byte_offset": 1204158
+      },
+      {
+        "file": "main-dist/preload-render.js",
+        "count": 1,
+        "first_byte_offset": 1204118
+      },
+      {
+        "file": "main-dist/preload-shared-worker.js",
+        "count": 1,
+        "first_byte_offset": 1292591
+      }
+    ],
+    "debug_policy": [
+      {
+        "file": "bootstrap.js",
+        "count": 2,
+        "first_byte_offset": 242
+      },
+      {
+        "file": "debug-guard.js",
+        "count": 2,
+        "first_byte_offset": 6570
+      }
+    ]
+  },
+  "native_call_exe_present": true,
+  "attestation_exe_present": true,
+  "limitations": [
+    "Static markers are candidate locations, not verified hooks.",
+    "No host code was executed, no login or UI/call behavior tested.",
+    "Hashes alone do not authenticate the publisher; verify Authenticode separately."
+  ]
+}

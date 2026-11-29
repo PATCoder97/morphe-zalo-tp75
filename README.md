@@ -43,6 +43,13 @@ lỗi màn Cài đặt. Màu thực tế, độ rõ hai chiều và vị trí RE
 Chỉ khai báo Zalo **26.11.01 ARM64**, versionCode **261101901**, Android **10+**.
 Gói chưa ký chữ ký bundle. Không phải bản phát hành của MorpheApp hoặc Zalo.
 
+## Nghiên cứu Zalo PC Windows
+
+Đã phân tích tĩnh bộ cài x64 26.11.20 từ nguồn chính thức: Electron/ASAR,
+chữ ký VNG, menu cài đặt, integrity, cập nhật và tiến trình gọi native.
+[Hồ sơ nghiên cứu và giới hạn](research/windows/README.md). **Chưa có bản vá PC**;
+gói `.mpp` hiện tại chỉ dành cho Android.
+
 ## Thêm vào Morphe
 
 [➕ Thêm TP75 Patches vào Morphe](https://morphe.software/add-source?github=PATCoder97/morphe-zalo-tp75)

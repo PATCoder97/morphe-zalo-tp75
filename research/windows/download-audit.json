@@ -1,0 +1,60 @@
+{
+  "observed_at_utc": "2026-11-29",
+  "official_landing_page": "https://zalo.me/pc",
+  "download_selection_script": "https://zalo.me/pc/static/common/js/pc-download-detect.js",
+  "selected_target": {
+    "request_url": "https://zalo.me/download/zalo-pc?utm=90000&client_type=windows&os_version=10.0&arch=x64",
+    "download_url": "https://res-download-pc.zadn.vn/win/ZaloSetup-x64-26.11.20.exe",
+    "file": "ZaloSetup-x64-26.11.20.exe",
+    "bytes": 252167224,
+    "sha256": "182e2e755ce01dc88d85dd6e563864ecb0336c604a0eb195ee66656da6638600",
+    "authenticode_windows": {
+      "Status": "Valid",
+      "StatusMessage": "Signature verified.",
+      "Signer": "CN=VNG GROUP JSC, O=VNG GROUP JSC, S=Ho Chi Minh City, C=VN, SERIALNUMBER=0303490096, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Ho Chi Minh City, OID.1.3.6.1.4.1.311.60.2.1.3=VN",
+      "Thumbprint": "6C794B914539D093D0E656BAB75F6723A3DD0CCA",
+      "TimestampSigner": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    "osslsigncode_verification": "Succeeded; signature and CRL verification ok",
+    "app_authenticode_windows": {
+      "Status": "Valid",
+      "StatusMessage": "Signature verified.",
+      "Signer": "CN=VNG GROUP JSC, O=VNG GROUP JSC, S=Ho Chi Minh City, C=VN, SERIALNUMBER=0303490096, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Ho Chi Minh City, OID.1.3.6.1.4.1.311.60.2.1.3=VN",
+      "Thumbprint": "6C794B914539D093D0E656BAB75F6723A3DD0CCA",
+      "FileVersion": "26.11.20.3672",
+      "ProductVersion": "26.11.20.3672"
+    },
+    "app_pe_architecture": "x86-64 (objdump pei-x86-64)",
+    "packaging": "NSIS -> $PLUGINSDIR/app-64.7z -> Zalo-26.11.20/resources/app.asar",
+    "native_call_path": "Zalo-26.11.20/plugins/capture/ZaloCall.exe",
+    "native_call_sha256": "d0519a46cdd0cc8575472607338867026d7364a892525906c6e2a36e682ba1b3",
+    "native_call_imports_observed": [
+      "Qt5Core.dll",
+      "Qt5Gui.dll",
+      "Qt5Widgets.dll",
+      "Qt5Multimedia.dll"
+    ]
+  },
+  "fallback_download": {
+    "request_url": "https://zalo.me/download/zalo-pc?utm=90000&client_type=windows",
+    "download_url": "https://res-download-pc.zadn.vn/win/ZaloSetup-26.11.12.exe",
+    "bytes": 213516168,
+    "sha256": "dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8",
+    "scope": "Downloaded and installer metadata listed; application architecture, integrity and behavior not evaluated. Not a recommended workaround."
+  },
+  "tools": [
+    "7-Zip 23.01 from Ubuntu package, locally extracted",
+    "osslsigncode 2.8 from Ubuntu package, locally extracted",
+    "Windows PowerShell 5.1 Get-AuthenticodeSignature (read-only)",
+    "objdump",
+    "Python 3.12 standard library"
+  ],
+  "executed_zalo_binaries": false,
+  "installed_zalo": false,
+  "accessed_existing_zalo_profile": false,
+  "proprietary_binaries_or_source_committed": false,
+  "limitations": [
+    "Valid signatures and matching integrity metadata are not a malware-free guarantee.",
+    "No end-to-end runtime, login, privacy, update or call recording tests."
+  ]
+}
