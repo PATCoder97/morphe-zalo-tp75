@@ -1,6 +1,6 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.6.3** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.7.0** có:
 
 - **Cài đặt TP75**: dòng cài đặt native, icon bánh răng Zalo, vạch phân cách phía trên dòng canh mép chữ; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
   icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
@@ -33,7 +33,9 @@ Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.6.
 - Tự dừng/lưu khi kết thúc; tắt công tắc khi đang ghi sẽ dừng và lưu đoạn đã thu.
   Bật lại khi cuộc gọi vẫn kết nối có thể bắt đầu đoạn ghi mới.
 - Lưu **M4A** tại `Music/TP75Recordings`, chuyển đổi lỗi thì giữ **WAV** dự phòng.
-  Không có thư viện theo liên hệ, tên liên hệ, logger hoặc chức năng upload.
+  File mới dùng tên hiển thị cuộc gọi Zalo, chiều gọi và thời gian, ví dụ
+  `Nguyễn_Văn_An_out_20261129_183000_123.m4a`; thiếu tên thì dùng `call_in/out`.
+  Không có thư viện theo liên hệ, logger hoặc chức năng upload.
 
 Nếu API widget/tài nguyên Zalo không khớp, dòng TP75 không được thêm để tránh làm
 lỗi màn Cài đặt. Màu thực tế, độ rõ hai chiều và vị trí REC chưa được xác minh trên
@@ -59,9 +61,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.6.3/tp75-patches-0.6.3.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.6.3/tp75-patches-0.6.3.mpp.sha256)
-· [Release v0.6.3](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.6.3)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.7.0/tp75-patches-0.7.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.7.0/tp75-patches-0.7.0.mpp.sha256)
+· [Release v0.7.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.7.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -69,7 +71,7 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.6.3 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.7.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
@@ -115,7 +117,7 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.6.3.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.7.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
 kiểm đúng 13 patch hiển thị/dependency và hai phần DEX. Có fixture clone cho
 validation, class component, provider/permission/account identity và guard gói gốc. Kiểm URI/domain, bypass thủ công
@@ -142,7 +144,8 @@ Không thêm quyền, SDK mạng, logger hoặc tính năng Drive vào extension
 Nút đánh dấu đã xem tham khảo metadata ACK/snapshot chat và gọi cơ chế native Zalo;
 mở link dùng bộ mở trình duyệt của Zalo. Không lưu/log nội dung tin hoặc tự upload qua dịch vụ khác.
 Ghi âm dùng recorder native của cuộc gọi Zalo, tệp tạm trong cache và MediaStore
-để xuất file; không tự mở micro riêng. Kiểm tra này không bảo đảm luôn ghi đủ hai chiều.
+để xuất file; lấy tên từ model cuộc gọi Zalo để đặt tên bản ghi, không tự truy vấn
+Contacts Provider hoặc thêm quyền danh bạ. Không tự mở micro riêng. Kiểm tra này không bảo đảm luôn ghi đủ hai chiều.
 
 Không khẳng định an toàn tuyệt đối: chưa quét antivirus, kiểm tra lưu lượng, APK
 Zalo thật hoặc mọi dependency của công cụ build. Chưa có tự động phát hành/cập nhật.

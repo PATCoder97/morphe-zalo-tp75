@@ -177,7 +177,7 @@ public final class Tp75SettingsPage {
             note(content, context, typography, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
         group(content, context, typography, vi ? "Thông tin phiên bản" : "Version information", groupTitle, section);
-        note(content, context, typography, "TP75 · 0.6.3", secondary);
+        note(content, context, typography, "TP75 · 0.7.0", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);

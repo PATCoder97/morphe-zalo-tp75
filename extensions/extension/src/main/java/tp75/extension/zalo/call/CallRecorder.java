@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Native bridge identifiers and lifecycle adapted from Zensetting zen.19 / Nezumi v1.8.1.
- * TP75 controller: no upstream logger, contact lookup or recording library.
+ * TP75 controller: no upstream logger or recording library; snapshots the native call display name.
  */
 package tp75.extension.zalo.call;
 
@@ -27,6 +27,7 @@ public final class CallRecorder {
     private static Runnable pending;
     private static Object recordingPeer;
     private static File recordingFile;
+    private static String recordingName;
     private static boolean outgoing;
     private static long startedWallTime;
 
@@ -134,9 +135,11 @@ public final class CallRecorder {
             File dir = new File(app.getCacheDir(), "tp75_call_rec");
             if (!dir.isDirectory() && !dir.mkdirs()) throw new IllegalStateException("Recording cache unavailable");
             file = File.createTempFile("call-", ".wav", dir);
+            String name = callerName(app);
             nativeRecord(peer, true, file.getAbsolutePath());
             recordingPeer = peer;
             recordingFile = file;
+            recordingName = name;
             startedWallTime = System.currentTimeMillis();
             startedElapsed = SystemClock.elapsedRealtime();
             recording = true;
@@ -154,9 +157,11 @@ public final class CallRecorder {
         Object peer = recordingPeer;
         long when = startedWallTime;
         boolean wasOutgoing = outgoing;
+        String name = recordingName;
         recording = false;
         recordingPeer = null;
         recordingFile = null;
+        recordingName = null;
         try {
             nativeRecord(peer, false, "");
         } catch (ReflectiveOperationException | RuntimeException failure) {
@@ -166,7 +171,7 @@ public final class CallRecorder {
         SAVER.execute(() -> {
             try {
                 Thread.sleep(400); // Give Zalo's native writer time to finish its WAV header.
-                RecordingSaver.save(app, wav, "call", wasOutgoing, when, 2000);
+                RecordingSaver.save(app, wav, name, wasOutgoing, when, 2000);
             } catch (InterruptedException failure) {
                 Thread.currentThread().interrupt();
                 toast(app, "TP75: Lưu bản ghi bị gián đoạn; tệp tạm được giữ lại");
@@ -174,6 +179,26 @@ public final class CallRecorder {
                 toast(app, "TP75: Không lưu được bản ghi; tệp tạm được giữ lại");
             }
         });
+    }
+
+    /** Native call-model display name (Nezumi v1.8.1 b(Context), d()); no separate contacts query. */
+    private static String callerName(Context context) {
+        try {
+            Object callback = Class.forName("vsv").getMethod("d").invoke(null);
+            if (callback == null) return null;
+            Object model = callback.getClass().getMethod("c").invoke(callback);
+            if (model == null) return null;
+            try {
+                Object value = model.getClass().getMethod("b", Context.class).invoke(model, context);
+                if (value instanceof String && !((String) value).trim().isEmpty()) return (String) value;
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailableDisplayName) {
+                // Older host configurations may only supply the fallback call name.
+            }
+            Object value = model.getClass().getMethod("d").invoke(model);
+            return value instanceof String ? (String) value : null;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailableCallName) {
+            return null;
+        }
     }
 
     private static boolean connected() {

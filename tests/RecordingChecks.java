@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 import tp75.extension.zalo.call.AutoRecordingState;
 import tp75.extension.zalo.call.PcmWave;
+import tp75.extension.zalo.call.RecordingName;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
@@ -33,6 +34,22 @@ public final class RecordingChecks {
     }
 
     public static void main(String[] args) throws Exception {
+        String named = RecordingName.base("Nguyễn Văn An", true, 0);
+        check(named.startsWith("Nguyễn_Văn_An_out_"));
+        check(named.matches("Nguyễn_Văn_An_out_[0-9]{8}_[0-9]{6}_[0-9]{3}"));
+        check(RecordingName.base("Nguye\u0302\u0303n", false, 0).startsWith("Nguyễn_in_"));
+        for (String name : new String[]{null, "", "  ", ".._", "\n\t\u202e"}) {
+            check(RecordingName.base(name, false, 0).startsWith("call_in_"));
+        }
+        String sanitized = RecordingName.base("../A/B\\C:*?\"<>|\u0000", true, 0);
+        check(sanitized.startsWith("A_B_C_out_"));
+        check(!sanitized.contains("/") && !sanitized.contains("\\") && !sanitized.startsWith("."));
+        String emojiName = "😀".repeat(45);
+        String bounded = RecordingName.base(emojiName, true, 0).split("_out_")[0];
+        check(bounded.codePointCount(0, bounded.length()) == 40);
+        check(!Character.isHighSurrogate(bounded.charAt(bounded.length() - 1)));
+        check(RecordingName.base("a".repeat(41), false, 0).startsWith("a".repeat(40) + "_in_"));
+        System.out.println("PASS recording names: Vietnamese normalization, unsafe/empty names, Unicode length and direction/timestamp");
         AutoRecordingState state = new AutoRecordingState();
         check(!state.mayStart(state.generation(), true, true)); // No call.
         int first = state.begin();

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T11:07:02",
-  "description": "TP75 0.6.3: bỏ gạch dưới mục TP75, chỉ giữ vạch giữa Quyền riêng tư và TP75; giữ font tiêu đề 0.6.2 và các tính năng.",
-  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.6.3/tp75-patches-0.6.3.mpp",
+  "created_at": "2026-11-29T11:14:34",
+  "description": "TP75 0.7.0: đặt tên file ghi âm theo tên hiển thị cuộc gọi Zalo, chiều gọi và thời gian; thiếu tên giữ call_in/out. Giữ 13 bản vá, chưa kiểm Android.",
+  "download_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.7.0/tp75-patches-0.7.0.mpp",
   "signature_download_url": "",
-  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.6.3",
-  "version": "0.6.3"
+  "page_url": "https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.7.0",
+  "version": "0.7.0"
 }

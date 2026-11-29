@@ -21,9 +21,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 
 /** Turns the recorder's temporary WAV into an m4a in Music/ZaloRecordings (WAV copy on failure). */
@@ -56,7 +53,7 @@ final class RecordingSaver {
             wav.delete();
             return;
         }
-        String base = fileBase(peerName, outgoing, when);
+        String base = RecordingName.base(peerName, outgoing, when);
         if (info != null) {
             try {
                 String name = base + ".m4a";
@@ -77,15 +74,6 @@ final class RecordingSaver {
         } catch (Throwable failure) {
             CallRecorder.toast(context, "Lưu bản ghi thất bại (giữ tại " + wav.getAbsolutePath() + ")");
         }
-    }
-
-    private static String fileBase(String peerName, boolean outgoing, long when) {
-        String name = peerName == null ? "" : peerName.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", " ")
-            .replaceAll("\\s+", "_").replaceAll("^[._]+|[._]+$", "");
-        if (name.length() > 40) name = name.substring(0, 40);
-        if (name.isEmpty()) name = "call";
-        return name + "_" + (outgoing ? "out" : "in") + "_"
-            + new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date(when));
     }
 
     // ---- Output targets ----

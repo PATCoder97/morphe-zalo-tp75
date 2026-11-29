@@ -1,3 +1,10 @@
+> **0.7.0** đọc tên hiển thị từ model cuộc gọi Zalo để đặt tên file ghi âm mới.
+> Tên được giữ trong trạng thái của đoạn ghi và saver task, ghi trong filename,
+> MediaStore và toast báo lưu. Không tự truy vấn Contacts Provider hoặc thêm quyền
+> danh bạ/ID liên hệ/logger/upload. Các mô tả bản trước “không lấy tên liên hệ”
+> không áp dụng cho tính năng đặt tên mới. [Hướng dẫn](call-recording.md),
+> [kiểm tra tĩnh](verification-0.7.0.json); chưa xác minh native trên Android.
+
 > **0.6.3** bỏ lệnh vẽ gạch dưới mục TP75; chỉ giữ divider phía trên.
 > Không đổi font, hook tính năng hoặc quyền. [Kiểm tra tĩnh](verification-0.6.3.json);
 > chưa xác minh Android.

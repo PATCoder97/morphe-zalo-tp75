@@ -1,0 +1,16 @@
+{
+  "version": "0.7.0",
+  "sha256": "a02142f87c65530c5e33338d1072738d6a15d817b002fb1de7c2f9bd629bec5c",
+  "android_tested": false,
+  "scope": "Native call name resolver unverified on APK/device. Sanitized display name persists in filename, MediaStore and saved-file toast. No direct contacts query added.",
+  "dex": {
+    "classes.dex": {
+      "class_count": 104,
+      "network_shell_loader_logger_contacts_calls": []
+    },
+    "extensions/extension.mpe": {
+      "class_count": 54,
+      "network_shell_loader_logger_contacts_calls": []
+    }
+  }
+}

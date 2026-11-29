@@ -1,4 +1,4 @@
-# Ghi âm tự động TP75 0.4.1
+# Ghi âm tự động TP75 0.7.0
 
 ## Bật và sử dụng
 
@@ -20,8 +20,11 @@ phần tương thích signer. Nếu chỉ chọn Cài đặt TP75 thì không hi
 4. Kết thúc cuộc gọi hoặc tắt công tắc: dừng, lưu đoạn đã thu, khôi phục logo và bỏ
    REC. Nếu bật lại trong cuộc gọi vẫn kết nối có thể tạo đoạn ghi mới. Các callback
    chậm của cuộc gọi cũ không được phép khởi động ghi cho cuộc gọi mới.
-5. Mở ứng dụng quản lý tệp → `Music/TP75Recordings`, tìm `call_in_...` hoặc
-   `call_out_...`. Tên chứa thời gian bắt đầu tới mili giây; không lấy tên/ID liên hệ.
+5. Mở ứng dụng quản lý tệp → `Music/TP75Recordings`, tìm
+   `<Tên_hiển_thị>_in_yyyyMMdd_HHmmss_SSS.m4a` (gọi đến) hoặc
+   `<Tên_hiển_thị>_out_yyyyMMdd_HHmmss_SSS.m4a` (gọi đi). Tên lấy từ model cuộc gọi
+   Zalo tại lúc bắt đầu ghi, có thể khác danh bạ điện thoại. Nếu không có tên thì
+   dùng `call_in_...`/`call_out_...`. Tên chứa thời gian bắt đầu tới mili giây.
    Mở file và nghe để tự kiểm đủ tiếng hai bên. REC chỉ báo lệnh native đã khởi
    động thành công, không chứng minh âm thanh thực tế đầy đủ.
 
@@ -42,8 +45,20 @@ payload được giữ dưới dạng WAV. Nếu cả hai cách lưu lỗi, gi�
   Cơ chế poll có giới hạn 40 lần, cách nhau 250 ms mỗi đợt callback trạng thái.
 - Giới hạn và hiện tượng trong upstream vẫn cần thử thực tế: recorder native có
   thể ngừng khi chuyển video hoặc reconnect. Chưa khẳng định ghi đủ hai chiều.
-- Không log nội dung/đường dẫn cuộc gọi, không lấy danh bạ/tên liên hệ, không có
-  chức năng gửi bản ghi lên mạng. Tệp MediaStore là file âm thanh trên bộ nhớ máy.
+- Đọc tên hiển thị từ model cuộc gọi native (`b(Context)` rồi `d()` dự phòng);
+  không tự truy vấn Contacts Provider, thêm quyền danh bạ hoặc lưu ID liên hệ.
+  Tên xuất hiện trong filename/MediaStore và toast báo đã lưu, không có logger
+  hoặc chức năng gửi bản ghi lên mạng. Tệp MediaStore là file âm thanh trên bộ nhớ máy.
+
+## Tên file từ 0.7.0
+
+Tên được chụp tại lúc bắt đầu mỗi đoạn ghi, giữ riêng trong biến trạng thái recording;
+khi dừng, saver task nhận bản sao tên/chiều/thời gian của đoạn đó. Không tra lại tên
+khi đang lưu sau khi cuộc gọi đã kết thúc. Tên được chuẩn hóa Unicode NFC, đổi
+khoảng trắng thành gạch dưới, bỏ ký tự không hợp lệ/điều khiển và giới hạn 40 code
+point để không cắt đôi emoji. File cũ không được tự đổi tên. WAV dự phòng dùng
+cùng quy tắc tên. Chưa xác minh hai hàm tên native trên APK thật; nếu không gọi
+được thì tiếp tục ghi/lưu tên dự phòng, không làm hỏng recording vì thiếu tên.
 
 ## Bài nghiệm thu trên điện thoại (chưa thực hiện)
 
@@ -51,6 +66,8 @@ payload được giữ dưới dạng WAV. Nếu cả hai cách lưu lỗi, gi�
 | --- | --- |
 | Chỉ chọn Cài đặt TP75 | Có dòng TP75, không có công tắc ghi âm |
 | Chọn ghi âm, chưa bật công tắc | Cuộc gọi không có REC, không tạo file |
+| Tên có dấu, tên dài, thiếu tên | File mới có tên hiển thị phù hợp hoặc call dự phòng; không mất bản ghi do ký tự tên |
+| Hai cuộc gọi liên tiếp/đổi người gọi khi saver đang chạy | Mỗi file giữ tên/chiều/thời gian của đúng đoạn ghi |
 | Gọi đi và nhận cuộc gọi đã kết nối | Logo đỏ, REC tăng, kết thúc có file nghe được hai chiều |
 | Đổ chuông rồi hủy / cuộc gọi nhỡ | Không ghi/không tạo file audio |
 | Tắt khi đang ghi, đợi lưu | Logo khôi phục, REC mất, file là đoạn vừa thu |

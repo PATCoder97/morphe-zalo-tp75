@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-11-29
+
+- File ghi âm mới lấy tên hiển thị từ model cuộc gọi Zalo (b(Context), d() dự phòng), giữ chiều gọi và thời gian.
+- Chụp tên khi bắt đầu mỗi đoạn và truyền bản sao sang saver khi dừng, tránh đọc tên cuộc gọi sau. Thiếu tên giữ call_in/out.
+- Chuẩn hóa Unicode/ký tự tên file, giới hạn 40 code point; kiểm tên tiếng Việt, ký tự lỗi, tên trống và emoji dài.
+- Không đổi tên file cũ, không tự truy vấn Contacts Provider hoặc thêm quyền danh bạ. Chưa kiểm Android/native name resolver.
+
 ## 0.6.3 — 2026-11-29
 
 - Bỏ vạch dưới mục TP75 theo yêu cầu; chỉ vẽ vạch trên, ngăn Quyền riêng tư với TP75. Khoảng ngăn nhóm có sẵn bên dưới được giữ.

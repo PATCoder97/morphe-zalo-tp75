@@ -87,6 +87,12 @@ DOM transformations are extracted for tests. It also uses the direct native
 and adapts `ZaloToggle.java` for fallback drawing, with TP75 touch-area, disabled,
 RTL and reduced-motion/lifecycle handling. No upstream logging helper is copied.
 
+Version 0.7.0 also adapts the native call-model display-name access from Nezumi
+v1.8.1 `CallRecorder.java` (`b(Context)` with `d()` fallback). TP75 snapshots the
+name at recording start, captures it into the saver task at stop, and uses its
+own tested Unicode-normalizing filename helper. No upstream contact library,
+contact ID persistence, logger or recording browser is included.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in
