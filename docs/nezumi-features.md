@@ -1,4 +1,4 @@
-# Tiện ích Nezumi trong TP75 0.4.0
+# Tiện ích Nezumi trong TP75 0.4.1
 
 Ba tính năng tham khảo mã nguồn Nezumi v1.8.1 đã ghim trong thông báo bản quyền.
 Chỉ hỗ trợ Zalo 26.11.01 ARM64 / 261101901 / Android 10+. Chưa kiểm thử APK thật.

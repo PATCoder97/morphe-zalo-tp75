@@ -1,4 +1,4 @@
-# Ghi âm tự động TP75 0.4.0
+# Ghi âm tự động TP75 0.4.1
 
 ## Bật và sử dụng
 

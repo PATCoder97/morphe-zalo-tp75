@@ -21,7 +21,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
-import java.util.Locale;
+import android.graphics.Typeface;
 import tp75.extension.zalo.call.CallRecorder;
 import tp75.extension.zalo.ads.AdHooks;
 
@@ -32,11 +32,12 @@ public final class Tp75SettingsPage {
     public static void show(Context context, View anchor) {
         boolean dark = isDark(anchor);
         boolean vi = "vi".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage());
-        int surface = themeColor(context, "background_01", dark ? 0xff161616 : Color.WHITE);
+        int surface = themeColor(context, "layer_background", dark ? 0xff161616 : Color.WHITE);
         int text = dark ? 0xffeeeeee : 0xff222222;
         int secondary = dark ? 0xffb8b8b8 : 0xff606060;
-        int section = themeColor(context, "background_02", dark ? 0xff080808 : 0xfff2f3f5);
-        int header = dark ? 0xff202020 : themeColor(context, "header_blue_container", 0xff008dfa);
+        int section = dark ? Color.BLACK : 0xfff2f3f5;
+        int groupTitle = dark ? 0xff9fc4ee : 0xff0068cf;
+        int header = themeColor(context, "header_blue_container", dark ? 0xff202020 : 0xff008dfa);
 
         Dialog page = new Dialog(context);
         page.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -57,11 +58,13 @@ public final class Tp75SettingsPage {
         back.setBackgroundColor(Color.TRANSPARENT);
         back.setContentDescription(vi ? "Quay lại" : "Back");
         back.setOnClickListener(view -> page.dismiss());
-        bar.addView(back, new LinearLayout.LayoutParams(dp(context, 56), -1));
-        TextView title = label(context, Tp75Settings.title(context), Color.WHITE, 20);
+        bar.addView(back, new LinearLayout.LayoutParams(dp(context, 48), -1));
+        TextView title = label(context, Tp75Settings.title(context), Color.WHITE, 18);
         title.setGravity(Gravity.CENTER_VERTICAL);
+        title.setTypeface(title.getTypeface(), Typeface.BOLD);
+        title.setPadding(dp(context, 8), 0, dp(context, 16), 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, -1, 1));
-        screen.addView(bar, new LinearLayout.LayoutParams(-1, dp(context, 56)));
+        screen.addView(bar, new LinearLayout.LayoutParams(-1, dp(context, 48)));
 
         ScrollView scroll = new ScrollView(context);
         scroll.setBackgroundColor(surface);
@@ -72,25 +75,25 @@ public final class Tp75SettingsPage {
         boolean hasAds = Tp75Settings.hasMessageAds() || Tp75Settings.hasFeedAds()
             || Tp75Settings.hasSuggestedVideos() || Tp75Settings.hasPromoNotifications();
         if (hasAds) {
-            group(content, context, vi ? "Quảng cáo và đề xuất" : "Ads and suggestions", secondary, section);
+            group(content, context, vi ? "Quảng cáo và đề xuất" : "Ads and suggestions", groupTitle, section);
             if (Tp75Settings.hasMessageAds()) {
                 content.addView(toggleRow(context, anchor, vi ? "Ẩn quảng cáo Tin nhắn" : "Hide chat list ads",
-                    "zds_ic_hide_line_24", AdHooks.enabled(context, AdHooks.MESSAGES), text,
+                    AdHooks.enabled(context, AdHooks.MESSAGES), text,
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.MESSAGES, checked)));
             }
             if (Tp75Settings.hasFeedAds()) {
                 content.addView(toggleRow(context, anchor, vi ? "Ẩn quảng cáo Nhật ký" : "Hide feed ads",
-                    "zds_ic_new_feed_line_24", AdHooks.enabled(context, AdHooks.FEED), text,
+                    AdHooks.enabled(context, AdHooks.FEED), text,
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.FEED, checked)));
             }
             if (Tp75Settings.hasSuggestedVideos()) {
                 content.addView(toggleRow(context, anchor, vi ? "Ẩn đề xuất Zalo Video" : "Hide suggested Zalo Video",
-                    "zds_ic_video_line_24", AdHooks.enabled(context, AdHooks.VIDEOS), text,
+                    AdHooks.enabled(context, AdHooks.VIDEOS), text,
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.VIDEOS, checked)));
             }
             if (Tp75Settings.hasPromoNotifications()) {
                 content.addView(toggleRow(context, anchor, vi ? "Lọc thông báo Nhật ký và Video" : "Filter Timeline and Video notifications",
-                    "zds_ic_notif_line_24", AdHooks.enabled(context, AdHooks.NOTIFICATIONS), text,
+                    AdHooks.enabled(context, AdHooks.NOTIFICATIONS), text,
                     (button, checked) -> AdHooks.setEnabled(context, AdHooks.NOTIFICATIONS, checked)));
             }
             note(content, context, vi
@@ -98,51 +101,51 @@ public final class Tp75SettingsPage {
                 : "Refresh Messages/Feed or reopen Zalo to update content. Notification filtering applies to new Timeline, Story and Zalo Video notifications.", secondary);
         }
         if (Tp75Settings.hasBusinessBox() || Tp75Settings.hasMediaBox()) {
-            group(content, context, vi ? "Giao diện Tin nhắn" : "Messages appearance", secondary, section);
+            group(content, context, vi ? "Giao diện Tin nhắn" : "Messages appearance", groupTitle, section);
             if (Tp75Settings.hasBusinessBox()) {
                 content.addView(toggleRow(context, anchor, vi ? "Ẩn hộp Doanh nghiệp" : "Hide Business Box",
-                    "zds_ic_business_suite_line_24", NezumiOptions.enabled(context, NezumiOptions.BUSINESS), text,
+                    NezumiOptions.enabled(context, NezumiOptions.BUSINESS), text,
                     (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.BUSINESS, checked)));
             }
             if (Tp75Settings.hasMediaBox()) {
                 content.addView(toggleRow(context, anchor, vi ? "Ẩn hộp Media" : "Hide Media Box",
-                    "zds_ic_photo_line_24", NezumiOptions.enabled(context, NezumiOptions.MEDIA), text,
+                    NezumiOptions.enabled(context, NezumiOptions.MEDIA), text,
                     (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.MEDIA, checked)));
             }
             note(content, context, vi ? "Chỉ ẩn hộp trên danh sách, không xóa nội dung. Tải lại Tin nhắn hoặc mở lại Zalo sau khi đổi."
                 : "Only hides the list boxes; content is not deleted. Refresh Messages or reopen Zalo after changing.", secondary);
         }
         if (Tp75Settings.hasTypingPrivacy()) {
-            group(content, context, vi ? "Riêng tư khi nhắn tin" : "Chat privacy", secondary, section);
+            group(content, context, vi ? "Riêng tư khi nhắn tin" : "Chat privacy", groupTitle, section);
             content.addView(toggleRow(context, anchor, vi ? "Ẩn trạng thái đang soạn tin" : "Hide typing status",
-                "zds_ic_hide_line_24", NezumiOptions.enabled(context, NezumiOptions.TYPING), text,
+                NezumiOptions.enabled(context, NezumiOptions.TYPING), text,
                 (button, checked) -> NezumiOptions.setEnabled(context, NezumiOptions.TYPING, checked)));
             note(content, context, vi ? "Ẩn tín hiệu đang soạn gửi đi trong chat cá nhân và nhóm. Không ẩn trạng thái đã xem hoặc tín hiệu của người khác."
                 : "Suppresses your outgoing text-typing signal in direct and group chats. Read receipts and other people's typing signals are unchanged.", secondary);
         }
         if (Tp75Settings.hasCallRecording()) {
-            group(content, context, vi ? "Cuộc gọi" : "Calls", secondary, section);
+            group(content, context, vi ? "Cuộc gọi" : "Calls", groupTitle, section);
             content.addView(toggleRow(context, anchor,
                 vi ? "Tự động ghi âm cuộc gọi 1–1" : "Automatically record 1-to-1 calls",
-                "zds_ic_call_line_24", CallRecorder.enabled(context), text,
+                CallRecorder.enabled(context), text,
                 (button, checked) -> CallRecorder.setEnabled(context, checked)));
             note(content, context, vi
                 ? "Ghi sau khi kết nối. Khi ghi: logo đỏ, REC dưới thời gian cuộc gọi. Tắt để dừng và lưu đoạn đã thu."
                 : "Record connected calls. A red logo and REC below the call timer indicate recording. Turn off to stop and save the segment.", secondary);
             TextView storage = label(context, vi ? "Nơi lưu bản ghi" : "Recording location", text, 16);
-            storage.setPadding(dp(context, 20), dp(context, 8), dp(context, 20), dp(context, 8));
+            storage.setPadding(dp(context, 16), dp(context, 8), dp(context, 16), dp(context, 8));
             content.addView(storage);
             TextView path = label(context, "Music/TP75Recordings", secondary, 14);
             path.setTextIsSelectable(true);
-            path.setPadding(dp(context, 20), 0, dp(context, 20), dp(context, 20));
+            path.setPadding(dp(context, 16), 0, dp(context, 16), dp(context, 16));
             content.addView(path);
         }
         if (!hasAds && !Tp75Settings.hasCallRecording() && !Tp75Settings.hasBusinessBox()
                 && !Tp75Settings.hasMediaBox() && !Tp75Settings.hasTypingPrivacy()) {
             note(content, context, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
-        group(content, context, vi ? "Thông tin phiên bản" : "Version information", secondary, section);
-        note(content, context, "TP75 · 0.4.0", secondary);
+        group(content, context, vi ? "Thông tin phiên bản" : "Version information", groupTitle, section);
+        note(content, context, "TP75 · 0.4.1", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);
@@ -178,52 +181,70 @@ public final class Tp75SettingsPage {
     }
 
     private static void group(LinearLayout content, Context context, String caption, int color, int section) {
-        View gap = new View(context);
-        gap.setBackgroundColor(section);
-        content.addView(gap, new LinearLayout.LayoutParams(-1, dp(context, 10)));
+        // Stock Messages starts immediately with a heading; gaps separate subsequent groups only.
+        if (content.getChildCount() != 0) {
+            View gap = new View(context);
+            gap.setBackgroundColor(section);
+            content.addView(gap, new LinearLayout.LayoutParams(-1, dp(context, 8)));
+        }
         TextView heading = label(context, caption, color, 14);
-        heading.setPadding(dp(context, 20), dp(context, 16), dp(context, 20), dp(context, 8));
+        heading.setTypeface(heading.getTypeface(), Typeface.BOLD);
+        heading.setPadding(dp(context, 16), dp(context, 14), dp(context, 16), dp(context, 10));
+        heading.setAccessibilityHeading(true);
         content.addView(heading);
     }
 
     private static void note(LinearLayout content, Context context, String caption, int color) {
         TextView note = label(context, caption, color, 14);
-        note.setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 20));
+        note.setPadding(dp(context, 16), dp(context, 4), dp(context, 16), dp(context, 12));
         content.addView(note);
     }
 
-    private static View toggleRow(Context context, View anchor, String caption, String iconName,
+    private static View toggleRow(Context context, View anchor, String caption,
                                   boolean checked, int color, CompoundButton.OnCheckedChangeListener listener) {
+        View row;
         try {
             Class<?> rowClass = anchor.getClass();
-            View row = (View) rowClass.getConstructor(Context.class).newInstance(context);
+            row = (View) rowClass.getConstructor(Context.class).newInstance(context);
             rowClass.getMethod("setTitle", CharSequence.class).invoke(row, caption);
             rowClass.getMethod("setShowChevronRight", boolean.class).invoke(row, false);
-            int iconId = context.getResources().getIdentifier(iconName, "drawable", context.getPackageName());
-            if (iconId != 0) {
-                android.widget.ImageView icon = new android.widget.ImageView(context);
-                icon.setLayoutParams(new android.widget.FrameLayout.LayoutParams(dp(context, 24), dp(context, 24)));
-                icon.setImageResource(iconId);
-                icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                Tp75Settings.matchNativeIcon(icon, anchor);
-                rowClass.getMethod("m", View.class).invoke(row, icon);
-                rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.VISIBLE);
-                row.post(() -> Tp75Settings.matchNativeIcon(icon, anchor));
-            } else rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.GONE);
+            // Zalo's Messages options have no leading icon; retain the host's own switch and spacing.
+            rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.GONE);
             rowClass.getMethod("setSwitch", boolean.class).invoke(row, checked);
             rowClass.getMethod("setCheckedChangeListener", CompoundButton.OnCheckedChangeListener.class).invoke(row, listener);
-            row.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
-            return row;
+            int titleId = context.getResources().getIdentifier("list_title", "id", context.getPackageName());
+            View title = titleId == 0 ? null : row.findViewById(titleId);
+            if (title instanceof TextView) {
+                ((TextView) title).setSingleLine(false);
+                ((TextView) title).setTextColor(color);
+            }
         } catch (ReflectiveOperationException | RuntimeException unavailableNativeSwitch) {
             Switch fallback = new Switch(context);
             fallback.setText(caption);
+            fallback.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             fallback.setTextColor(color);
-            fallback.setMinHeight(dp(context, 56));
-            fallback.setPadding(dp(context, 20), dp(context, 12), dp(context, 20), dp(context, 12));
+            fallback.setTypeface(label(context, caption, color, 16).getTypeface());
+            fallback.setPadding(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12));
+            fallback.setSwitchPadding(dp(context, 16));
+            int[][] states = {new int[]{android.R.attr.state_checked}, new int[]{}};
+            fallback.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
+            fallback.setTrackTintList(new ColorStateList(states,
+                new int[]{0xff0068ff, isDark(anchor) ? 0xff585858 : 0xffb8bcc2}));
             fallback.setChecked(checked);
             fallback.setOnCheckedChangeListener(listener);
-            return fallback;
+            row = fallback;
         }
+        row.setMinimumHeight(dp(context, 54));
+        row.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout wrapper = new LinearLayout(context);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.addView(row);
+        View divider = new View(context);
+        divider.setBackgroundColor(themeColor(context, "divider_01", isDark(anchor) ? 0xff353535 : 0xffe5e5e5));
+        LinearLayout.LayoutParams line = new LinearLayout.LayoutParams(-1, 1);
+        line.leftMargin = dp(context, 16);
+        wrapper.addView(divider, line);
+        return wrapper;
     }
 
     static boolean isDark(View reference) {

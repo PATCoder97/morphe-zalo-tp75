@@ -1,4 +1,4 @@
-# Quảng cáo và giao diện TP75 0.4.0
+# Quảng cáo và giao diện TP75 0.4.1
 
 ## Cài đặt và phạm vi
 
@@ -22,7 +22,8 @@ liệu/gỡ app có thể làm mất lựa chọn. Ghi âm vẫn mặc định t
 ## Thao tác
 
 1. Mở Cá nhân → Cài đặt → Cài đặt TP75. Trang toàn cửa sổ có nút quay lại;
-   bố trí nhóm Quảng cáo và đề xuất / Cuộc gọi / Thông tin theo cách Nezumi.
+   bố trí nhóm theo chức năng đã chọn. Theo mẫu Tin nhắn Zalo: tiêu đề nhóm xanh,
+   tùy chọn không có icon trái, công tắc native bên phải và vạch ngăn mảnh.
 2. Bật/tắt từng mục. Công tắc, dòng và font ưu tiên control native của Zalo;
    màu nền/nhóm theo theme có fallback sáng/tối. Nút Back và nút quay lại giữ
    lựa chọn; không có bước Lưu riêng.

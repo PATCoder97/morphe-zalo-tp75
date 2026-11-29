@@ -1,3 +1,7 @@
+> **0.4.1** chỉ chỉnh trang cài đặt theo ảnh Tin nhắn Zalo của người dùng.
+> Không đổi hook, khóa preference hoặc mặc định tính năng. Build/JVM và quét tĩnh
+> [verification-0.4.1.json](verification-0.4.1.json) đã chạy; chưa kiểm UI trên Android.
+
 > **0.4.0** thêm ba hook tham khảo Nezumi v1.8.1: ẩn hộp Doanh nghiệp/Media
 > và chặn tín hiệu đang soạn tin gửi đi khi công tắc bật (mặc định tắt).
 > Không chép DEX upstream. Các tùy chọn dùng preference cục bộ; không thêm quyền,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-11-29
+
+- Chỉnh trang Cài đặt TP75 theo ảnh màn Tin nhắn Zalo do người dùng cung cấp: bỏ icon các tùy chọn, nhãn nhóm xanh, lề 16dp, vạch ngăn mảnh và khoảng ngăn nhóm 8dp.
+- Giữ công tắc native Zalo bên phải, điều chỉnh thanh tiêu đề 48dp và hỗ trợ nhãn dài xuống dòng. Fallback switch dùng màu xanh/xám.
+- Giữ dòng bánh răng TP75 ở màn cài đặt chính; không đổi hook, khóa preference hoặc mặc định tính năng.
+- Đã build/kiểm JVM và bundle; chưa có thiết bị để chụp/xác minh UI thực tế.
+
 ## 0.4.0 — 2026-11-29
 
 - Việt hóa tên và mô tả chín bản vá trong Morphe; trang Cài đặt TP75 theo ngôn ngữ Zalo.
