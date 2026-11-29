@@ -88,6 +88,7 @@ private fun rejects(bytes: ByteArray) {
 }
 
 fun main(args: Array<String>) {
+    checkCloneResources()
     checkNewFeatures()
     checkTypingGuards()
     checkNotificationGuards()
@@ -103,11 +104,16 @@ fun main(args: Array<String>) {
     check(patches.map { it.name }.toSet() == setOf("Cài đặt TP75", "Tự động ghi âm cuộc gọi",
         "Ẩn quảng cáo Tin nhắn", "Ẩn quảng cáo Nhật ký", "Ẩn đề xuất Zalo Video", "Lọc thông báo Nhật ký và Video",
         "Ẩn hộp Doanh nghiệp", "Ẩn hộp Media", "Ẩn trạng thái đang soạn tin", "Gửi ảnh chất lượng gốc",
-        "Mở liên kết bằng trình duyệt ngoài", "Ẩn trạng thái đã xem"))
+        "Mở liên kết bằng trình duyệt ngoài", "Ẩn trạng thái đã xem", "Nhân bản ứng dụng"))
     val patch = patches.single { it.name == "Cài đặt TP75" }
     val recording = patches.single { it.name == "Tự động ghi âm cuộc gọi" }
     check(recording.dependencies.single() === patch)
-    check(patches.filter { it !== patch }.all { it.dependencies.single() === patch })
+    val clone = patches.single { it.name == "Nhân bản ứng dụng" }
+    check(clone.dependencies.size == 2 && clone.dependencies.all { it.name == null })
+    check(patch.dependencies.single() in clone.dependencies)
+    check(!clone.default)
+    check(clone.options.map { it.key }.toSet() == setOf("packageName", "appName"))
+    check(patches.filter { it !== patch && it !== clone }.all { it.dependencies.single() === patch })
     check(patch.dependencies.size == 1 && patch.dependencies.single().name == null)
     check(patch.compatibility!!.single().packageName == "com.zing.zalo")
     ZipFile(file).use { zip ->
@@ -116,5 +122,5 @@ fun main(args: Array<String>) {
             check(bytes.copyOfRange(0, 4).contentEquals("dex\n".toByteArray()))
         }
     }
-    println("PASS native pattern rejection cases, twelve visible TP75 patches, dependency, compatibility and DEX packaging")
+    println("PASS native pattern rejection cases, thirteen visible TP75 patches, dependency, compatibility and DEX packaging")
 }

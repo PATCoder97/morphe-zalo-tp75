@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT.parent / "downloads/build-tools"
 BUILD = ROOT / "build"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 DOWNLOADS = [
     ("morphe-desktop-2.4.0-all.jar",
      "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.4.0/morphe-desktop-2.4.0-all.jar",

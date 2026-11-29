@@ -1,14 +1,14 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.5.0** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.6.0** có:
 
 - **Cài đặt TP75**: dòng cài đặt native, icon bánh răng Zalo; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
   icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
 - Bấm Cài đặt TP75 mở trang toàn màn hình như Nezumi, có tiêu đề, nút quay lại
   và các nhóm Quảng cáo/Giao diện Tin nhắn/Riêng tư/Cuộc gọi/Thông tin.
   Bố cục theo màn Tin nhắn Zalo: nhãn nhóm xanh, tùy chọn không icon, công tắc bên phải,
-  lề 16dp và ngăn nhóm rõ ràng. Dùng dòng, công tắc và font native Zalo
-  khi có API tương ứng; không còn AlertDialog dạng popup.
+  lề 16dp và ngăn nhóm rõ ràng. Dùng font native và gọi trực tiếp Switch trong design system Zalo;
+  nếu thiếu thì dùng nút dự phòng cùng dáng 40×24dp, không dùng Switch Android mặc định; không còn AlertDialog dạng popup.
 - **Quảng cáo và đề xuất**: bốn công tắc riêng cho quảng cáo Tin nhắn, quảng cáo
   Nhật ký, đề xuất Zalo Video và thông báo quảng bá Story/Video. Mặc định bật nếu
   đã chọn patch tương ứng trong Morphe. [Hướng dẫn và nghiệm thu](docs/ads-and-settings.md).
@@ -19,7 +19,10 @@ Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.5.
   khi đồng thời chọn chế độ web trong Quyền riêng tư Zalo. Công tắc mới mặc định tắt.
 - **Ẩn trạng thái đã xem**: giữ delivery ACK, có nút Đánh dấu đã xem để gửi chủ động.
   [Hướng dẫn bốn mục ảnh/link/soạn tin/đã xem](docs/photos-links-and-privacy.md).
-- Tên/mô tả 12 bản vá trong Morphe dùng tiếng Việt. Trang trong Zalo theo ngôn ngữ
+- **Nhân bản ứng dụng**: tùy chọn khi vá trong Morphe, mặc định không chọn.
+  Đặt gói/tên riêng (mặc định `com.zing.zalo.tp75` / `Zalo TP75`) để cài cạnh bản gốc,
+  dùng tài khoản khác. [Hướng dẫn clone và giới hạn](docs/clone-package.md).
+- Tên/mô tả 13 bản vá trong Morphe dùng tiếng Việt. Trang trong Zalo theo ngôn ngữ
   ứng dụng: Việt/Anh; nhãn menu tiếng Việt là **Cài đặt TP75**.
 - **Tự động ghi âm cuộc gọi**: ghi cuộc gọi 1–1 sau khi kết nối nếu đã bật công tắc
   trong Cài đặt TP75. Mặc định **tắt**, lưu lựa chọn cục bộ qua lần mở ứng dụng.
@@ -55,9 +58,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.5.0/tp75-patches-0.5.0.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.5.0/tp75-patches-0.5.0.mpp.sha256)
-· [Release v0.5.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.5.0)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.6.0/tp75-patches-0.6.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.6.0/tp75-patches-0.6.0.mpp.sha256)
+· [Release v0.6.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.6.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -65,7 +68,7 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.5.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.6.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
@@ -111,9 +114,10 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.5.0.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.6.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
-kiểm đúng 12 patch hiển thị/dependency và hai phần DEX. Kiểm URI/domain, bypass thủ công
+kiểm đúng 13 patch hiển thị/dependency và hai phần DEX. Có fixture clone cho
+validation, class component, provider/permission/account identity và guard gói gốc. Kiểm URI/domain, bypass thủ công
 qua thread/lỗi; fixture chạy nhánh seen/delivery/callback và ảnh gốc bật/tắt. Có kiểm tra policy giữ
 bài thường/đối tượng lạ, gate thông báo chỉ Story/Video và bảo toàn branch/channel
 khi tắt công tắc. Có kiểm tra JVM cho bảng màu icon trên nền sáng/tối,

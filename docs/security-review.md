@@ -1,3 +1,11 @@
+> **0.6.0** thêm clone tùy chọn trong Morphe (mặc định không chọn), đổi manifest,
+> identity provider/permission/account và một số hằng self identity trong DEX.
+> Không đổi namespace lớp, không sao chép dữ liệu hay phiên của bản gốc.
+> Có fixture XML/validation; chưa kiểm APK rebuild/cài song song/đăng nhập trên Android.
+> Trang cài đặt chuyển sang component Switch Zalo và fallback vẽ theo mẫu Nezumi,
+> không thêm quyền, mạng hoặc logger. Xem [clone](clone-package.md),
+> [giao diện](settings-appearance.md), [kết quả tĩnh](verification-0.6.0.json).
+
 > **0.5.0** thêm ảnh gốc, mở link ngoài và ẩn đã xem/nút đánh dấu thủ công.
 > Các hook/extension từ Nezumi được sửa và ghi nguồn; không chép DEX/logger.
 > Hai predicate chất lượng native được thay kết quả khi công tắc ảnh gốc bật;

@@ -19,7 +19,7 @@ import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.graphics.Typeface;
 import tp75.extension.zalo.call.CallRecorder;
@@ -176,7 +176,7 @@ public final class Tp75SettingsPage {
             note(content, context, vi ? "Chưa chọn tính năng bổ sung trong Morphe." : "No optional features selected in Morphe.", text);
         }
         group(content, context, vi ? "Thông tin phiên bản" : "Version information", groupTitle, section);
-        note(content, context, "TP75 · 0.5.0", secondary);
+        note(content, context, "TP75 · 0.6.0", secondary);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         View navigationInset = new View(context);
         navigationInset.setBackgroundColor(surface);
@@ -233,39 +233,39 @@ public final class Tp75SettingsPage {
 
     private static View toggleRow(Context context, View anchor, String caption,
                                   boolean checked, int color, CompoundButton.OnCheckedChangeListener listener) {
-        View row;
-        try {
-            Class<?> rowClass = anchor.getClass();
-            row = (View) rowClass.getConstructor(Context.class).newInstance(context);
-            rowClass.getMethod("setTitle", CharSequence.class).invoke(row, caption);
-            rowClass.getMethod("setShowChevronRight", boolean.class).invoke(row, false);
-            // Zalo's Messages options have no leading icon; retain the host's own switch and spacing.
-            rowClass.getMethod("setLeadingItemVisibility", int.class).invoke(row, View.GONE);
-            rowClass.getMethod("setSwitch", boolean.class).invoke(row, checked);
-            rowClass.getMethod("setCheckedChangeListener", CompoundButton.OnCheckedChangeListener.class).invoke(row, listener);
-            int titleId = context.getResources().getIdentifier("list_title", "id", context.getPackageName());
-            View title = titleId == 0 ? null : row.findViewById(titleId);
-            if (title instanceof TextView) {
-                ((TextView) title).setSingleLine(false);
-                ((TextView) title).setTextColor(color);
-            }
-        } catch (ReflectiveOperationException | RuntimeException unavailableNativeSwitch) {
-            Switch fallback = new Switch(context);
-            fallback.setText(caption);
-            fallback.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            fallback.setTextColor(color);
-            fallback.setTypeface(label(context, caption, color, 16).getTypeface());
-            fallback.setPadding(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12));
-            fallback.setSwitchPadding(dp(context, 16));
-            int[][] states = {new int[]{android.R.attr.state_checked}, new int[]{}};
-            fallback.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
-            fallback.setTrackTintList(new ColorStateList(states,
-                new int[]{0xff0068ff, isDark(anchor) ? 0xff585858 : 0xffb8bcc2}));
-            fallback.setChecked(checked);
-            fallback.setOnCheckedChangeListener(listener);
-            row = fallback;
-        }
+        // Instantiate the design-system Switch itself, rather than the settings row's optional
+        // switch API (which can select a different style) or Android's platform Switch.
+        CompoundButton toggle = zaloSwitch(context, isDark(anchor));
+        toggle.setContentDescription(caption);
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener(listener);
+        toggle.setFocusable(true);
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(context, 16), 0, dp(context, 16), 0);
         row.setMinimumHeight(dp(context, 54));
+        TextView title = label(context, caption, color, 16);
+        title.setSingleLine(false);
+        title.setPadding(0, dp(context, 12), 0, dp(context, 12));
+        title.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        FrameLayout touchArea = new FrameLayout(context);
+        touchArea.setMinimumHeight(dp(context, 48));
+        FrameLayout.LayoutParams control = new FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL);
+        touchArea.addView(toggle, control);
+        LinearLayout.LayoutParams trailing = new LinearLayout.LayoutParams(dp(context, 48), -2);
+        trailing.leftMargin = dp(context, 12);
+        row.addView(touchArea, trailing);
+        View.OnClickListener change = view -> toggle.setChecked(!toggle.isChecked());
+        row.setOnClickListener(change);
+        touchArea.setOnClickListener(change);
+        // Expose the checked state once through CompoundButton; the whole row remains tappable.
+        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        touchArea.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        TypedValue ripple = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
+            row.setBackgroundResource(ripple.resourceId);
+        }
         row.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         LinearLayout wrapper = new LinearLayout(context);
         wrapper.setOrientation(LinearLayout.VERTICAL);
@@ -276,6 +276,24 @@ public final class Tp75SettingsPage {
         line.leftMargin = dp(context, 16);
         wrapper.addView(divider, line);
         return wrapper;
+    }
+
+    private static CompoundButton zaloSwitch(Context context, boolean dark) {
+        try {
+            Class<?> type = Class.forName("com.zing.zalo.zdesign.component.Switch");
+            CompoundButton toggle;
+            try { toggle = (CompoundButton) type.getConstructor(Context.class).newInstance(context); }
+            catch (NoSuchMethodException noContextConstructor) {
+                toggle = (CompoundButton) type.getConstructor(Context.class, android.util.AttributeSet.class)
+                    .newInstance(context, null);
+            }
+            int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+            toggle.measure(unspecified, unspecified);
+            if (toggle.getMeasuredWidth() > 0 && toggle.getMeasuredHeight() > 0) return toggle;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailableNativeSwitch) {
+            // Keep the switch pill shape if this pinned host API is unavailable.
+        }
+        return new ZaloToggle(context, dark);
     }
 
     static boolean isDark(View reference) {
@@ -290,7 +308,7 @@ public final class Tp75SettingsPage {
         return (reference.getResources().getConfiguration().uiMode & 0x30) == 0x20;
     }
 
-    private static int themeColor(Context context, String name, int fallback) {
+    static int themeColor(Context context, String name, int fallback) {
         int id = context.getResources().getIdentifier(name, "attr", context.getPackageName());
         TypedValue value = new TypedValue();
         if (id == 0 || !context.getTheme().resolveAttribute(id, value, true)) return fallback;

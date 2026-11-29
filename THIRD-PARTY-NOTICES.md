@@ -80,6 +80,13 @@ only clears local unread state after a native send request returns normally.
 No upstream binary, logger, notification mark-read feature or full shared helper
 is included. License and upstream NOTICE remain applicable.
 
+Version 0.6.0 adapts Nezumi v1.8.1 `ClonePackagePatch.kt`, preserving manifest,
+provider/permission/account identity isolation with TP75 defaults and labels.
+DOM transformations are extracted for tests. It also uses the direct native
+`com.zing.zalo.zdesign.component.Switch` construction pattern from `ZaloUi.java`
+and adapts `ZaloToggle.java` for fallback drawing, with TP75 touch-area, disabled,
+RTL and reduced-motion/lifecycle handling. No upstream logging helper is copied.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in

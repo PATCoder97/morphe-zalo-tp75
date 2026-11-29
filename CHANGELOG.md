@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+- Thêm Nhân bản ứng dụng từ Nezumi v1.8.1, mặc định không chọn; tùy chọn tên gói và tên app tiếng Việt trong Morphe.
+- Tách provider/custom permission/account type và định danh self-process; giữ namespace class gốc.
+- Thay API setSwitch của dòng cài đặt và Switch Android bằng component Switch riêng của Zalo.
+- Fallback vẽ dáng 40×24dp theo mẫu, dùng màu switch theme; vùng bấm 48dp và hỗ trợ RTL/disabled/reduced motion.
+- Thêm fixture clone resource/validation/dependency/options; chưa chạy Android hoặc cài thử clone.
+
 ## 0.5.0 — 2026-11-29
 
 - Thêm Gửi ảnh chất lượng gốc, Mở liên kết bằng trình duyệt ngoài và Ẩn trạng thái đã xem từ Nezumi v1.8.1; giữ Ẩn trạng thái đang soạn tin đã có.

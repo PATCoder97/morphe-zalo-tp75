@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "patches": [
     {
       "name": "Cài đặt TP75",
@@ -348,6 +348,54 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Nhân bản ứng dụng",
+      "description": "Cài thêm Zalo ARM64 cạnh bản gốc với tên gói và tên ứng dụng riêng. Dùng tài khoản khác ở mỗi bản.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.11.01",
+              "versionCodes": {
+                "ARM64_V8A": 261101901
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Tên gói bản nhân bản",
+          "description": "Tên gói Android riêng, khác com.zing.zalo và các bản clone đang cài.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.zing.zalo.tp75",
+          "values": null
+        },
+        {
+          "key": "appName",
+          "title": "Tên ứng dụng nhân bản",
+          "description": "Tên hiển thị trên màn hình chính và trong cài đặt Android.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Zalo TP75",
+          "values": null
+        }
+      ]
     }
   ]
 }
