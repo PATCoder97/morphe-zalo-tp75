@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "original_sha256": "17cf5073692f2a9c47c3d651ea4667b9cb03b8b6054081e0451835b158ae9e47",
+  "original_unchanged": true,
+  "rebuilt_sha256": "17cf5073692f2a9c47c3d651ea4667b9cb03b8b6054081e0451835b158ae9e47",
+  "byte_identical": true,
+  "entry_name_sets_equal": true,
+  "different_entries": []
+}

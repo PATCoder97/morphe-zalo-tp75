@@ -1,0 +1,34 @@
+# Rà soát TP75 0.1.0 — 29/11/2026
+
+Đối tượng: tệp release `tp75-patches-0.1.0.mpp` có SHA-256:
+
+```text
+17cf5073692f2a9c47c3d651ea4667b9cb03b8b6054081e0451835b158ae9e47
+```
+
+Đã đọc toàn bộ ba tệp mã chức năng và build script, diff phần native với Nezumi
+v1.8.1, parse hai DEX, giải mã TP75 bằng JADX và build lại trong thư mục tạm chỉ từ
+source. Bản build lại **trùng từng byte** với artifact trên; xem
+[rebuild-result.json](rebuild-result.json). Đây là kiểm chứng bằng cùng toolchain,
+không phải kiểm chứng compiler độc lập.
+
+Bundle có 12 entry ZIP, DEX patch 9 lớp, DEX extension 3 lớp thuộc namespace TP75.
+Không thấy URL HTTP(S), lời gọi mạng, runtime shell, tải/nạp mã động hoặc native
+binary nhúng trong phần TP75 theo các nhóm API đã kiểm tra. Chưa tìm thấy bằng
+chứng malware; không coi kết quả tìm từ khóa hay checksum là chứng nhận an toàn.
+
+Code lấy từ Nezumi gồm fingerprint/hook menu và thuật toán sửa một word ARM64 của
+thư viện signer. Extension giao diện được viết riêng. Không đóng nguyên bundle,
+logger, ghi âm, microG, Drive hoặc SDK quảng cáo từ upstream vào TP75.
+
+JADX có cảnh báo tái dựng control flow ở hook Kotlin; Java decompile không phải
+bản nguồn chính xác. Source, DEX inventory và rebuild là các bằng chứng bổ sung.
+
+Chưa chạy trên Android, patch APK Zalo thật, bắt lưu lượng, quét antivirus hoặc
+audit toàn bộ compiler/Morphe/dependency. Artifact chưa ký chữ ký bundle; người
+cài cần kiểm tra nguồn phát hành và checksum. Các kết luận trên không tự áp dụng
+cho phiên bản khác hoặc cho toàn bộ các gói upstream.
+
+Ghi chú: thông báo bên thứ ba nhúng trong artifact mô tả Desktop JAR là “D8 tool”
+chưa chính xác. Script thực tế dùng Desktop JAR làm classpath và D8 từ Android SDK
+36.0.0. Giữ artifact đã rà soát nguyên trạng trong release này.
