@@ -32,6 +32,11 @@ Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mụ
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
 trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm duyệt.
 
+Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
+nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
+cũng cung cấp bản thử 0.1.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
+
 ## Kiểm thử trên thiết bị
 
 1. Chuẩn bị APK/APKM Zalo gốc đúng phiên bản/kiến trúc, dữ liệu thử đã sao lưu.
@@ -53,6 +58,17 @@ Cần Python **3.9+**, JDK **17+**, Android SDK platform **android-36**, build-t
 ```bash
 python3 scripts/build.py
 ```
+
+Kiểm tra metadata bằng đúng bộ đọc ngày Java mà Morphe sử dụng:
+
+```bash
+python3 scripts/check-source.py
+python3 scripts/check-source.py --remote
+```
+
+Lệnh `--remote` kiểm cả `main`/`dev`, danh mục và SHA-256 của `.mpp` tải công khai.
+Khi cập nhật nguồn cần kiểm tra cả hai nhánh; `created_at` là thời gian UTC theo
+định dạng `YYYY-MM-DDTHH:MM:SS` không có offset/đuôi `Z` như serializer Morphe yêu cầu.
 
 Script xác minh/tải Kotlin Compiler **2.4.21** và Morphe Desktop **2.4.0** all-JAR
 qua URL/SHA-256 ghim sẵn vào thư mục kế bên repo `../downloads/build-tools/`.

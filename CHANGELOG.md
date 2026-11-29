@@ -1,5 +1,11 @@
 # Changelog
 
+## Sửa metadata nguồn — 2026-11-29
+
+- Bỏ đuôi `Z` ở `created_at` để Morphe đọc được bằng `LocalDateTime.parse`.
+- Cung cấp nhánh `dev` cho tùy chọn Bản vá phát hành trước.
+- Giữ nguyên mã patch và checksum bản `.mpp` 0.1.0 đã phát hành.
+
 ## 0.1.0 — 2026-11-29
 
 - Thêm mục TP75 Settings trong Cài đặt Zalo và hộp thông tin riêng.

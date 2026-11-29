@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Validate source metadata locally, or its public main/dev endpoints and assets."""
+from pathlib import Path
+import concurrent.futures
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = "https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/"
+SHA256 = "17cf5073692f2a9c47c3d651ea4667b9cb03b8b6054081e0451835b158ae9e47"
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "TP75-source-validation"})
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return response.read()
+
+
+def main():
+    home = os.environ.get("JAVA_HOME")
+    java = str(Path(home) / "bin" / ("java.exe" if os.name == "nt" else "java")) if home else shutil.which("java")
+    if not java:
+        raise SystemExit("JDK 17+ required to check Morphe's actual Java date parser")
+    local = json.loads((ROOT / "patches-bundle.json").read_text())
+    catalog = json.loads((ROOT / "patches-list.json").read_text())
+    assert local["version"] == catalog["version"] == "0.1.0"
+    assert len(catalog["patches"]) == 1
+    assert catalog["patches"][0]["name"] == "TP75 Settings"
+    manifests = {"local": local}
+    if "--remote" in sys.argv[1:]:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            for branch, data in zip(["main", "dev"], pool.map(fetch, [RAW + b + "/patches-bundle.json" for b in ["main", "dev"]])):
+                manifests[branch] = json.loads(data)
+        assert manifests["main"] == manifests["dev"] == local
+        for branch in ["main", "dev"]:
+            assert json.loads(fetch(RAW + branch + "/patches-list.json")) == catalog
+        assert hashlib.sha256(fetch(local["download_url"])).hexdigest() == SHA256
+        print("PASS anonymous main/dev manifests, catalogs and audited release SHA-256")
+    for name, manifest in manifests.items():
+        assert manifest["download_url"].startswith("https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/")
+        subprocess.run([java, str(ROOT / "tests/SourceManifestChecks.java"), manifest["created_at"]], check=True)
+        print("PASS source:", name)
+
+
+if __name__ == "__main__":
+    main()
