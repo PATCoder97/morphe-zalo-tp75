@@ -16,6 +16,19 @@ v1.14.0 (commit adcf3bcd013389393fbecd1dea2510cea2cd4776), in
 ZeldrisSettings.java and ZeldrisSettingsContent.java. No upstream binary or
 full extension is included.
 
+Version 0.2.0 adapts the call lifecycle fingerprints and native bridge identifiers
+from MrZen287/zensetting-patches v1.8.0-zen.19, commit
+`0eb1f0d8c0031cd462a60c32cb60a78510be29fa` (`CallRecordingPatch.kt`,
+`CallRecorder.java`, `CallRecordingUi.java`). The TP75 recorder controller is
+rewritten with a generation guard, explicit off-by-default preference and no
+contact lookup or upstream logger. Logo animation is adapted and extended with
+a REC timer overlay. The recording library and other upstream features are excluded.
+
+`RecordingSaver.java` and `PcmWave.java` adapt PCM16 WAV parsing/AAC encoding from
+Nezumi v1.8.1 `RecordingSaver.java`, with stricter input checks, timeout, output
+cleanup and TP75 destination. GPLv3 and the upstream NOTICE remain applicable.
+All changes are provided as source. No upstream extension DEX is copied.
+
 Source: https://github.com/Nezumi-2711/morphe-patches/tree/007fb4c92d12c748c1727fa291d5d745c1fd7a07
 
 The upstream GPLv3 license and additional notices are retained in `LICENSE` and

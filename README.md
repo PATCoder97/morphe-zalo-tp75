@@ -1,13 +1,21 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.1.1** chỉ thêm dòng
-**TP75 Settings** vào Cài đặt Zalo, sau Quyền riêng tư. Bấm vào mở hộp thông tin;
-chưa thêm chặn quảng cáo, ghi âm, giữ tin thu hồi hoặc các tính năng khác.
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.2.0** có:
 
-Dòng TP75 dùng widget cài đặt native của Zalo, icon `zds_ic_setting_line_24`,
-mũi tên phải native và màu icon từ theme Zalo; bỏ mũi tên ký tự của bản trước.
-Nếu API widget hoặc tài nguyên Zalo không khớp, dòng TP75 không được thêm để
-tránh làm lỗi màn Cài đặt. Chưa xác minh giao diện trên thiết bị thật.
+- **TP75 Settings**: dòng cài đặt native, icon bánh răng Zalo; sao chép tint/filter
+  hoặc màu vector thực tế từ icon dòng Quyền riêng tư thay vì đoán màu qua theme.
+- **Automatic call recording**: ghi cuộc gọi 1–1 sau khi kết nối nếu đã bật công tắc
+  trong TP75 Settings. Mặc định **tắt**, lưu lựa chọn cục bộ qua lần mở ứng dụng.
+- Khi đang ghi: logo Zalo trên màn gọi nhấp đỏ và dòng **REC mm:ss**. Hết ghi thì
+  khôi phục logo và bỏ REC. Màn thu nhỏ ngoài app không có overlay riêng.
+- Tự dừng/lưu khi kết thúc; tắt công tắc khi đang ghi sẽ dừng và lưu đoạn đã thu.
+  Bật lại khi cuộc gọi vẫn kết nối có thể bắt đầu đoạn ghi mới.
+- Lưu **M4A** tại `Music/TP75Recordings`, chuyển đổi lỗi thì giữ **WAV** dự phòng.
+  Không có thư viện theo liên hệ, tên liên hệ, logger hoặc chức năng upload.
+
+Nếu API widget/tài nguyên Zalo không khớp, dòng TP75 không được thêm để tránh làm
+lỗi màn Cài đặt. Màu thực tế, độ rõ hai chiều và vị trí REC chưa được xác minh trên
+điện thoại. [Hướng dẫn ghi âm và bài nghiệm thu](docs/call-recording.md).
 
 **Bản thử nghiệm: đã build/kiểm tra bundle, chưa patch APK Zalo thật hoặc chạy trên Android.**
 Chỉ khai báo Zalo **26.11.01 ARM64**, versionCode **261101901**, Android **10+**.
@@ -29,9 +37,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.1/tp75-patches-0.1.1.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.1.1/tp75-patches-0.1.1.mpp.sha256)
-· [Release v0.1.1](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.1.1)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.0/tp75-patches-0.2.0.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.0/tp75-patches-0.2.0.mpp.sha256)
+· [Release v0.2.0](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.2.0)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -39,14 +47,16 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.1.1 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.2.0 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
 
 1. Chuẩn bị APK/APKM Zalo gốc đúng phiên bản/kiến trúc, dữ liệu thử đã sao lưu.
-2. Thêm nguồn hoặc nhập `.mpp`, chọn **TP75 Settings**, patch APK/APKM gốc.
-3. Cài bản thử; vào Cá nhân → Cài đặt → TP75 Settings. Hộp thông tin phải mở/đóng được.
+2. Thêm nguồn hoặc nhập `.mpp`, chọn **Automatic call recording** (tự kéo theo
+   **TP75 Settings**), patch APK/APKM gốc. Chỉ chọn Settings thì không có công tắc ghi âm.
+3. Cài bản thử; vào Cá nhân → Cài đặt → TP75 Settings. Bật **Tự động ghi âm cuộc gọi 1–1**.
+   Thực hiện cuộc gọi thử, kiểm logo đỏ/REC và file nghe lại được sau khi kết thúc.
 4. Ra/vào màn hình nhiều lần: chỉ có một dòng TP75; thử sáng/tối, cỡ chữ lớn và Việt/Anh.
 5. Các mục cài đặt gốc, chat/gọi/thông báo phải vẫn hoạt động. Nếu fingerprint hoặc
    mẫu thư viện native không khớp, dừng và giữ log, không ép áp dụng.
@@ -81,9 +91,10 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.1.1.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.2.0.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
-kiểm đúng một patch hiển thị, dependency ẩn và hai phần DEX. Nó không thay thế
+kiểm đúng hai patch hiển thị/dependency và hai phần DEX. Có kiểm tra JVM cho
+trạng thái tắt/chờ kết nối/kết thúc/callback trễ và WAV PCM16 hợp lệ/bị lỗi. Nó không thay thế
 kiểm thử trên Android. Dependency công cụ không được đóng vào `.mpp`.
 
 ## Nguồn gốc và kiểm tra an toàn
@@ -95,10 +106,13 @@ kiểm thử trên Android. Dependency công cụ không được đóng vào `.
 - [Rà soát bảo mật](docs/security-review.md) · [Đối chiếu rebuild](docs/rebuild-result.json)
 - [GPLv3](LICENSE) · [NOTICE](NOTICE) · [Mã bên thứ ba](THIRD-PARTY-NOTICES.md)
 
-Chỉ fingerprint/hook và thuật toán signer native được lấy từ Nezumi v1.8.1.
+Fingerprint/hook và thuật toán signer native lấy từ Nezumi v1.8.1; phiên bản này
+tham khảo thêm lifecycle/logo từ Zensetting zen.19 và phần lưu AAC/WAV của Nezumi.
 Không chép nguyên extension/bundle của bốn nguồn tham khảo. Patch ẩn thay một word
 ARM64 4 byte để bỏ qua một kiểm tra signer; chỉ áp dụng khi nhận diện đúng mẫu.
 Không thêm quyền, gọi mạng, đọc hội thoại, logger hoặc tính năng Drive vào extension TP75.
+Ghi âm dùng recorder native của cuộc gọi Zalo, tệp tạm trong cache và MediaStore
+để xuất file; không tự mở micro riêng. Kiểm tra này không bảo đảm luôn ghi đủ hai chiều.
 
 Không khẳng định an toàn tuyệt đối: chưa quét antivirus, kiểm tra lưu lượng, APK
 Zalo thật hoặc mọi dependency của công cụ build. Chưa có tự động phát hành/cập nhật.

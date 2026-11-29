@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-11-29
+
+- Khớp màu icon theo tint/filter hoặc màu vector của dòng Zalo thực tế.
+- Thêm Automatic call recording, công tắc nhớ trạng thái (mặc định tắt).
+- Logo Zalo nhấp đỏ và REC mm:ss trong khi ghi; tự dừng/lưu khi kết thúc.
+- Xuất Music/TP75Recordings dưới dạng M4A hoặc WAV dự phòng, không kèm logger.
+- Thêm test state guard và WAV parser; chưa kiểm thử Android.
+
 ## 0.1.1 — 2026-11-29
 
 - Dùng widget cài đặt native của Zalo cho dòng TP75.

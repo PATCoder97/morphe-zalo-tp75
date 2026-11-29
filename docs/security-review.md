@@ -1,3 +1,8 @@
+> **0.2.0 thay đổi phạm vi:** bổ sung ghi âm cuộc gọi qua PeerJNI và xuất file qua
+> MediaStore/MediaCodec, preference tự ghi mặc định tắt; logo đỏ/REC. Không có logger
+> upstream hoặc chức năng mạng. Báo cáo 0.1.0 bên dưới không phải kiểm toán 0.2.0.
+> Xem [hướng dẫn và giới hạn ghi âm](call-recording.md); chưa kiểm thử Android.
+
 > Báo cáo dưới đây áp dụng **0.1.0**. Bản **0.1.1** đổi extension giao diện sang
 > widget native, thêm reflection gọi setter của Zalo và đọc tài nguyên icon/theme.
 > Đã build/kiểm tra JVM; không có bằng chứng rebuild độc lập cho 0.1.1 hoặc kiểm

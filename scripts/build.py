@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT.parent / "downloads/build-tools"
 BUILD = ROOT / "build"
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 DOWNLOADS = [
     ("morphe-desktop-2.4.0-all.jar",
      "https://github.com/MorpheApp/morphe-desktop/releases/download/v2.4.0/morphe-desktop-2.4.0-all.jar",
@@ -76,6 +76,10 @@ def main():
     java_sources = sorted((ROOT / "extensions/extension/src/main/java").rglob("*.java"))
     run(javac, "--release", "11", "-encoding", "UTF-8", "-classpath", android,
         "-d", BUILD / "extension-classes", *java_sources)
+    run(javac, "--release", "11", "-classpath", BUILD / "extension-classes",
+        "-d", BUILD / "test-classes", ROOT / "tests/RecordingChecks.java")
+    run(java, "-cp", os.pathsep.join([str(BUILD / "test-classes"), str(BUILD / "extension-classes")]),
+        "RecordingChecks")
     ext_jar = BUILD / "extension.jar"
     write_zip(ext_jar, {f.relative_to(BUILD / "extension-classes").as_posix(): f.read_bytes()
                        for f in (BUILD / "extension-classes").rglob("*.class")})

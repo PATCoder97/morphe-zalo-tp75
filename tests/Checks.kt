@@ -35,8 +35,10 @@ fun main(args: Array<String>) {
 
     val file = File(args.single())
     val patches = loadPatchesFromJar(setOf(file)).byPatchesFile.values.flatten()
-    check(patches.size == 1 && patches.single().name == "TP75 Settings")
-    val patch = patches.single()
+    check(patches.map { it.name }.toSet() == setOf("TP75 Settings", "Automatic call recording"))
+    val patch = patches.single { it.name == "TP75 Settings" }
+    val recording = patches.single { it.name == "Automatic call recording" }
+    check(recording.dependencies.single() === patch)
     check(patch.dependencies.size == 1 && patch.dependencies.single().name == null)
     check(patch.compatibility!!.single().packageName == "com.zing.zalo")
     ZipFile(file).use { zip ->
@@ -45,5 +47,5 @@ fun main(args: Array<String>) {
             check(bytes.copyOfRange(0, 4).contentEquals("dex\n".toByteArray()))
         }
     }
-    println("PASS native pattern rejection cases, one visible TP75 patch, dependency, compatibility and DEX packaging")
+    println("PASS native pattern rejection cases, two visible TP75 patches, dependency, compatibility and DEX packaging")
 }
