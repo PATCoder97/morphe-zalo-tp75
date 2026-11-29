@@ -1,6 +1,6 @@
 # TP75 Patches
 
-Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.2.1** có:
+Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.2.2** có:
 
 - **TP75 Settings**: dòng cài đặt native, icon bánh răng Zalo; lấy màu từ vùng icon của dòng Quyền riêng tư sau bố cục, hỗ trợ cả
   icon custom view; bỏ cách dò ImageView từng làm icon đen trên nền tối.
@@ -8,7 +8,8 @@ Gói vá độc lập cho Zalo, tương thích với Morphe. Phiên bản **0.2.
   và công tắc native Zalo khi có API tương ứng; không còn AlertDialog dạng popup.
 - **Automatic call recording**: ghi cuộc gọi 1–1 sau khi kết nối nếu đã bật công tắc
   trong TP75 Settings. Mặc định **tắt**, lưu lựa chọn cục bộ qua lần mở ứng dụng.
-- Khi đang ghi: logo Zalo trên màn gọi nhấp đỏ và dòng **REC mm:ss**. Hết ghi thì
+- Khi đang ghi: logo Zalo trên màn gọi nhấp đỏ; dòng **REC mm:ss** nằm ngay dưới
+  thời gian cuộc gọi (bố cục thoại/video như Nezumi), không đặt dưới logo/HD. Hết ghi thì
   khôi phục logo và bỏ REC. Màn thu nhỏ ngoài app không có overlay riêng.
 - Tự dừng/lưu khi kết thúc; tắt công tắc khi đang ghi sẽ dừng và lưu đoạn đã thu.
   Bật lại khi cuộc gọi vẫn kết nối có thể bắt đầu đoạn ghi mới.
@@ -39,9 +40,9 @@ Nếu phiên bản Manager yêu cầu URL JSON, dùng:
 https://raw.githubusercontent.com/PATCoder97/morphe-zalo-tp75/main/patches-bundle.json
 ```
 
-[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.1/tp75-patches-0.2.1.mpp)
-· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.1/tp75-patches-0.2.1.mpp.sha256)
-· [Release v0.2.1](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.2.1)
+[Download `.mpp`](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.2/tp75-patches-0.2.2.mpp)
+· [SHA-256](https://github.com/PATCoder97/morphe-zalo-tp75/releases/download/v0.2.2/tp75-patches-0.2.2.mpp.sha256)
+· [Release v0.2.2](https://github.com/PATCoder97/morphe-zalo-tp75/releases/tag/v0.2.2)
 
 Metadata nguồn nằm ở [patches-bundle.json](patches-bundle.json); danh mục nằm ở
 [patches-list.json](patches-list.json). Link nguồn không đồng nghĩa đã được đưa vào
@@ -49,7 +50,7 @@ trang danh mục cộng đồng của Morphe hoặc được MorpheApp kiểm du
 
 Nếu nguồn đang báo “Chưa có tên / Không thể tải gói vá”, bấm **Tải lại** trên
 nguồn. Metadata đã sửa ngày 29/11/2026 để khớp bộ đọc ngày của Morphe; nhánh `dev`
-cũng cung cấp bản thử 0.2.1 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
+cũng cung cấp bản thử 0.2.2 khi bật **Bản vá phát hành trước**. Hiện hai nhánh cùng
 trỏ một bản thử đã kiểm tra, không có bản ổn định đã kiểm thử Android.
 
 ## Kiểm thử trên thiết bị
@@ -93,7 +94,7 @@ Desktop JAR cung cấp compile classpath patcher **2.6.0**; D8 lấy từ Androi
 Compile dùng Kotlin language/API **2.2**, JVM **11**, D8 min API **26**. Target Zalo
 vẫn yêu cầu API 29. Không cần PAT GitHub Packages.
 
-Output: `build/libs/tp75-patches-0.2.1.mpp`, checksum và `build/build-info.json`.
+Output: `build/libs/tp75-patches-0.2.2.mpp`, checksum và `build/build-info.json`.
 Script chạy kiểm tra native pattern/rejection, nạp bundle bằng Morphe trên JVM,
 kiểm đúng hai patch hiển thị/dependency và hai phần DEX. Có kiểm tra JVM cho bảng màu icon trên nền sáng/tối,
 trạng thái tắt/chờ kết nối/kết thúc/callback trễ và WAV PCM16 hợp lệ/bị lỗi. Nó không thay thế

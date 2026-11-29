@@ -1,4 +1,4 @@
-# Ghi âm tự động TP75 0.2.1
+# Ghi âm tự động TP75 0.2.2
 
 ## Bật và sử dụng
 
@@ -13,7 +13,10 @@ phần tương thích signer. Nếu chỉ chọn TP75 Settings thì không hiệ
    đưa về Cài đặt Zalo và giữ trạng thái vừa chọn. Mặc định công tắc tắt.
 3. Thử gọi một tài khoản thử. Khi đang đổ chuông chưa bắt đầu ghi. Khi kết nối,
    recorder native được yêu cầu bắt đầu; logo Zalo trên màn gọi nhấp đỏ và có
-   **REC mm:ss**. Bộ đếm dùng đồng hồ monotonic, không phụ thuộc chỉnh giờ máy.
+   **REC mm:ss** ngay dưới thời gian cuộc gọi, canh giữa; không chèn ở vùng HD/logo.
+   Bộ đếm dùng đồng hồ monotonic, không phụ thuộc chỉnh giờ máy.
+   Nếu chưa có timer hiển thị hoặc bố cục không tương thích, REC ẩn; ghi âm vẫn
+   theo công tắc/vòng đời cuộc gọi và logo vẫn có hiệu ứng đỏ.
 4. Kết thúc cuộc gọi hoặc tắt công tắc: dừng, lưu đoạn đã thu, khôi phục logo và bỏ
    REC. Nếu bật lại trong cuộc gọi vẫn kết nối có thể tạo đoạn ghi mới. Các callback
    chậm của cuộc gọi cũ không được phép khởi động ghi cho cuộc gọi mới.
@@ -54,7 +57,8 @@ payload được giữ dưới dạng WAV. Nếu cả hai cách lưu lỗi, gi�
 | Bật lại khi đang kết nối | Tạo đoạn mới, không ghi trùng song song |
 | Bật lại sau kết thúc | Không ghi khi không có cuộc gọi |
 | Hai cuộc gọi liên tiếp | Không lẫn đoạn, không tự chạy bởi callback cũ |
-| Thu nhỏ, mở lại, xoay màn hình | Không nhân bản REC/animation; nghe file để kiểm liên tục |
+| Thu nhỏ, mở lại, xoay màn hình | REC bám timer thoại/video khi hiển thị; không nhân bản; nghe file để kiểm liên tục |
+| Vị trí REC / kết thúc ghi | REC dưới thời gian, không đè HD; nội dung phía dưới không bị chồng; tắt/dừng trả bố cục cũ |
 | Sáng/tối | Icon TP75 xanh theo dòng Quyền riêng tư, không đen; trang TP75 kín màn, đúng màu, không nền mờ; REC đọc được |
 | Vào trang TP75 và quay lại | Tiêu đề/nút quay lại hiện đủ; Back hệ thống và nút quay lại về Zalo, không đổi công tắc; kiểm cả điều hướng cử chỉ |
 | Encoder không hỗ trợ / lưu thất bại | WAV dự phòng hoặc thông báo lỗi; không báo thành công giả |

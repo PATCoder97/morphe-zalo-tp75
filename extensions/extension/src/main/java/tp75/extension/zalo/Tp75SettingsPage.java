@@ -90,7 +90,7 @@ public final class Tp75SettingsPage {
             empty.setPadding(dp(context, 20), dp(context, 24), dp(context, 20), dp(context, 24));
             content.addView(empty);
         }
-        TextView version = label(context, "TP75 · 0.2.1", secondary, 13);
+        TextView version = label(context, "TP75 · 0.2.2", secondary, 13);
         version.setPadding(dp(context, 20), dp(context, 16), dp(context, 20), dp(context, 24));
         content.addView(version);
         screen.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));

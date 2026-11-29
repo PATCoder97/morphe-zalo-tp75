@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-11-29
+
+- Chuyển REC xuống dưới thời gian cuộc gọi thoại/video theo bố cục Nezumi.
+- Không đặt REC ở vùng HD/logo; nếu thiếu timer tương thích thì ẩn dòng REC.
+- Khôi phục các dòng phía dưới khi dừng/đổi bố cục, giữ hiệu ứng đỏ trên logo.
+- Đã build/kiểm bundle; chưa xác minh trên điện thoại.
+
 ## 0.2.1 — 2026-11-29
 
 - Sửa icon đen: lấy màu từ vùng icon native sau bố cục, fallback xanh thay vì đen.

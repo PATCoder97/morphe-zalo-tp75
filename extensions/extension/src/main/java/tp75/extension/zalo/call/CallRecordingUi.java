@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Logo lifecycle/effect adapted from Zensetting zen.19, extended with TP75 REC label.
+ * Logo lifecycle/effect adapted from Zensetting zen.19. Timer placement adapted
+ * from Nezumi v1.8.1 CallRecordingUi.placeLabel/release; see THIRD-PARTY-NOTICES.md.
  */
 package tp75.extension.zalo.call;
 
@@ -8,6 +9,9 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.Locale;
@@ -24,6 +28,7 @@ public final class CallRecordingUi {
         glow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
         glow.setColors(new int[] {0x66FF3548, 0x00FF3548});
         TextView label = new TextView(view.getContext());
+        label.setId(View.generateViewId());
         label.setTextColor(0xFFFF3B30);
         label.setTextSize(13);
         label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -34,12 +39,10 @@ public final class CallRecordingUi {
         Runnable tick = new Runnable() {
             private boolean active;
             private ColorFilter original;
-            private android.view.ViewGroup overlayHost;
             private void restore() {
                 if (!active) return;
                 logo.getOverlay().remove(glow);
-                if (overlayHost != null) overlayHost.getOverlay().remove(label);
-                overlayHost = null;
+                releaseLabel(label);
                 logo.setColorFilter(original);
                 active = false;
             }
@@ -50,10 +53,6 @@ public final class CallRecordingUi {
                     if (!active) {
                         original = logo.getColorFilter();
                         logo.getOverlay().add(glow);
-                        if (root instanceof android.view.ViewGroup) {
-                            overlayHost = (android.view.ViewGroup) root;
-                            overlayHost.getOverlay().add(label);
-                        }
                         active = true;
                     }
                     float phase = (CallRecorder.elapsedMs() % 1400) / 1400f;
@@ -64,19 +63,8 @@ public final class CallRecordingUi {
                     glow.setAlpha(100 + Math.round(110 * pulse));
                     long seconds = CallRecorder.elapsedMs() / 1000;
                     label.setText(String.format(Locale.US, "REC %02d:%02d", seconds / 60, seconds % 60));
-                    label.measure(View.MeasureSpec.makeMeasureSpec(root.getWidth(), View.MeasureSpec.AT_MOST),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-                    int[] position = new int[2];
-                    int[] rootPosition = new int[2];
-                    logo.getLocationInWindow(position);
-                    root.getLocationInWindow(rootPosition);
-                    int width = label.getMeasuredWidth();
-                    int height = label.getMeasuredHeight();
-                    int left = Math.max(0, Math.min(root.getWidth() - width,
-                        position[0] - rootPosition[0] + (logo.getWidth() - width) / 2));
-                    int top = position[1] - rootPosition[1] + logo.getHeight();
-                    top = Math.max(0, Math.min(root.getHeight() - height, top));
-                    label.layout(left, top, left + width, top + height);
+                    // REC belongs beneath the visible call timer, never below the HD/logo area.
+                    placeLabel(root, label);
                 } else restore();
                 logo.postDelayed(this, active ? 100 : 250);
             }
@@ -87,4 +75,74 @@ public final class CallRecordingUi {
         });
         if (logo.isAttachedToWindow()) logo.post(tick);
     }
+
+    private static View byName(View root, String name) {
+        int id = root.getResources().getIdentifier(name, "id", root.getContext().getPackageName());
+        return id == 0 ? null : root.findViewById(id);
+    }
+
+    private static void repoint(RelativeLayout parent, int from, int to, View except) {
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            if (child == except || !(child.getLayoutParams() instanceof RelativeLayout.LayoutParams)) continue;
+            RelativeLayout.LayoutParams params = (RelativeLayout.LayoutParams) child.getLayoutParams();
+            if (params.getRule(RelativeLayout.BELOW) == from) {
+                params.addRule(RelativeLayout.BELOW, to);
+                child.setLayoutParams(params);
+            }
+        }
+    }
+
+    private static void releaseLabel(TextView label) {
+        if (!(label.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) label.getParent();
+        if (parent instanceof RelativeLayout && label.getTag() instanceof Integer) {
+            repoint((RelativeLayout) parent, label.getId(), (Integer) label.getTag(), label);
+        }
+        parent.removeView(label);
+        label.setTag(null);
+    }
+
+    private static void placeLabel(View root, TextView label) {
+        View video = byName(root, "call_vidElapsedTime");
+        View audio = byName(root, "call_audio_elapsed_time");
+        View timer = video != null && video.isShown() ? video
+            : audio != null && audio.isShown() ? audio : null;
+        int gap = Math.round(2 * root.getResources().getDisplayMetrics().density);
+        if (timer == video && timer != null && timer.getParent() instanceof LinearLayout
+                && ((LinearLayout) timer.getParent()).getOrientation() == LinearLayout.VERTICAL) {
+            LinearLayout parent = (LinearLayout) timer.getParent();
+            int wanted = parent.indexOfChild(timer) + 1;
+            if (label.getParent() != parent || parent.indexOfChild(label) != wanted) {
+                releaseLabel(label);
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+                params.gravity = Gravity.CENTER_HORIZONTAL;
+                params.topMargin = gap;
+                parent.addView(label, Math.min(wanted, parent.getChildCount()), params);
+            }
+            label.setVisibility(View.VISIBLE);
+            return;
+        }
+        View switcher = byName(root, "call_switcherInCallStatus");
+        if (timer == audio && timer != null && switcher != null && switcher.isShown()
+                && switcher.getId() != View.NO_ID && switcher.getParent() instanceof RelativeLayout) {
+            RelativeLayout parent = (RelativeLayout) switcher.getParent();
+            if (label.getParent() != parent) {
+                releaseLabel(label);
+                RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(-2, -2);
+                params.addRule(RelativeLayout.CENTER_HORIZONTAL);
+                params.addRule(RelativeLayout.BELOW, switcher.getId());
+                params.topMargin = gap;
+                label.setTag(switcher.getId());
+                parent.addView(label, params);
+            }
+            label.setVisibility(View.VISIBLE);
+            // Move content that followed the timer below REC, and restore it on stop/detach.
+            repoint(parent, switcher.getId(), label.getId(), label);
+            return;
+        }
+        // No supported timer is visible (ringing/minimised/rebuilt): never fall back near HD.
+        releaseLabel(label);
+    }
+
 }

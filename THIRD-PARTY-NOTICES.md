@@ -40,6 +40,11 @@ names reference Zeldris v1.14.0 `ZeldrisSettingsContent.java`. TP75 provides its
 own page content, inset handling and rendered-row palette selection; it does not
 include the complete upstream UI helper or logger.
 
+Version 0.2.2 adapts timer-relative REC placement and layout restoration from
+Nezumi v1.8.1 `CallRecordingUi.java` (`placeLabel`, `release`, `repoint`), replacing
+TP75's logo-relative overlay. It handles the declared audio/video layouts and
+hides REC when no supported timer is visible.
+
 The build uses the official Morphe Desktop 2.4.0 all-JAR as a compiler classpath
 and Kotlin Compiler 2.4.21 from JetBrains. D8 comes from Android SDK build-tools
 36.0.0. The Desktop and Kotlin downloads remain in
